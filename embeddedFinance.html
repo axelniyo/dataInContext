@@ -935,8 +935,8 @@
         var cast = [
           { t: ["You"], s: "pay $20", plain: true, ex: "" },
           { t: ["The shop"], s: "receives $19.85", plain: true, ex: "the seller" },
-          { t: ["The shop's", "software"], s: "takes a cut", c: SHOP, ex: "e.g. Shop Pay" },
-          { t: ["The payments", "company"], s: "takes a cut", c: PIPE, ex: "e.g. Stripe" },
+          { t: ["The shop's", "software"], s: "takes a cut", cents: SHOP, ex: "e.g. Shop Pay" },
+          { t: ["The payments", "company"], s: "takes a cut", cents: PIPE, ex: "e.g. Stripe" },
           { t: ["The bank"], s: "holds the licence", c: BANK, ex: "e.g. Wells Fargo" }
         ];
         var bw = 128, gap = (W - bw * cast.length) / (cast.length - 1), y = 52, bh = 78;
