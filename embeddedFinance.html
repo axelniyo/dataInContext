@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axel Niyonsaba — Who really gets paid when you buy something online</title>
+  <meta name="description"
+    content="Four charts explaining what happens to the fee on an online payment, built from five industry reports.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFDF9;
+      --card: #FFFFFF;
+      --ink: #161318;
+      --body: #4A4550;
+      --muted: #8A838F;
+      --line: #EAE4DC;
+      --shop: #C6642A;
+      /* the platform */
+      --pipe: #2E7D8F;
+      /* the enabler */
+      --bank: #5A5262;
+      /* the bank */
+      --flag: #A33449;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 17.5px;
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Fraunces", Georgia, serif;
+      margin: 0;
+      letter-spacing: -.015em
+    }
+
+    p {
+      margin: 0
+    }
+
+    .eyebrow {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    header {
+      padding: 78px 0 40px
+    }
+
+    h1 {
+      font-size: clamp(36px, 6.2vw, 60px);
+      line-height: 1.05;
+      font-weight: 700;
+      margin: 22px 0 0;
+      max-width: 16ch
+    }
+
+    .lede {
+      font-size: 20px;
+      line-height: 1.55;
+      color: var(--body);
+      margin-top: 24px;
+      max-width: 56ch
+    }
+
+    section {
+      padding: 56px 0;
+      border-top: 1px solid var(--line)
+    }
+
+    h2 {
+      font-size: clamp(25px, 3.6vw, 34px);
+      font-weight: 700;
+      line-height: 1.15;
+      max-width: 22ch
+    }
+
+    .step {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px
+    }
+
+    .say {
+      font-size: 17.5px;
+      color: var(--body);
+      margin-top: 18px;
+      max-width: 60ch
+    }
+
+    .say+.say {
+      margin-top: 14px
+    }
+
+    .say b {
+      color: var(--ink);
+      font-weight: 600
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 26px;
+      margin-top: 28px
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible
+    }
+
+    .scroll {
+      overflow-x: auto
+    }
+
+    .scroll>svg {
+      min-width: 480px
+    }
+
+    .cap {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line)
+    }
+
+    /* slider */
+    .sliderbox {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px
+    }
+
+    .price {
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: 36px;
+      min-width: 120px
+    }
+
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      min-width: 200px;
+      height: 4px;
+      background: #E3DED6;
+      border-radius: 99px;
+      outline: none
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--shop);
+      border: 5px solid #fff;
+      cursor: grab;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .2)
+    }
+
+    input[type=range]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--shop);
+      border: 5px solid #fff;
+      cursor: grab
+    }
+
+    .punch {
+      background: #F6F1E8;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-top: 26px;
+      font-size: 18px;
+      line-height: 1.55;
+      color: #3A3340
+    }
+
+    .punch b {
+      font-weight: 600;
+      color: var(--ink)
+    }
+
+    /* FAQ */
+    .faq {
+      border-top: 1px solid var(--line)
+    }
+
+    details {
+      border-bottom: 1px solid var(--line)
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 20px 34px 20px 0;
+      position: relative;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    summary::-webkit-details-marker {
+      display: none
+    }
+
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 4px;
+      top: 18px;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--muted);
+      transition: transform .2s;
+    }
+
+    details[open] summary::after {
+      content: "–"
+    }
+
+    details p {
+      padding: 0 0 22px;
+      color: var(--body);
+      font-size: 16.5px;
+      max-width: 62ch
+    }
+
+    details p+p {
+      padding-top: 0;
+      margin-top: -8px;
+      padding-bottom: 22px
+    }
+
+    summary:hover {
+      color: var(--shop)
+    }
+
+    footer {
+      padding: 52px 0 80px;
+      border-top: 1px solid var(--line)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 26px;
+      margin-top: 26px
+    }
+
+    .grid h4 {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+      margin: 0 0 8px
+    }
+
+    .grid p {
+      font-size: 15.5px;
+      color: var(--body);
+      line-height: 1.55
+    }
+
+    .contact {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12.5px;
+      color: var(--muted)
+    }
+
+    .contact a {
+      color: var(--pipe);
+      text-decoration: none
+    }
+
+    .contact a:hover {
+      text-decoration: underline
+    }
+
+
+    .segpick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-bottom: 24px
+    }
+
+    .seggroup {
+      flex: 1;
+      min-width: 250px
+    }
+
+    .seglabel {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 9px
+    }
+
+    .segbtns {
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .segbtns button {
+      font-family: "Inter", sans-serif;
+      font-size: 13.5px;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--body);
+      cursor: pointer;
+      line-height: 1.35
+    }
+
+    .segbtns button:hover {
+      border-color: #C9C0B4;
+      color: var(--ink)
+    }
+
+    .segbtns button[aria-pressed="true"] {
+      border-color: currentColor;
+      border-width: 1.5px;
+      font-weight: 600;
+      background: #FCF8F2
+    }
+
+    .segnote {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line)
+    }
+
+    .segnote .what {
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      max-width: 62ch
+    }
+
+    .segnote .then {
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--body);
+      max-width: 62ch;
+      margin-top: 10px
+    }
+
+    .segnote .src {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 12px
+    }
+
+    .scalewarn {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--flag);
+      margin-top: 10px;
+      min-height: 17px
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--pipe);
+      outline-offset: 3px
+    }
+
+    @media (max-width:600px) {
+      body {
+        font-size: 16.5px
+      }
+
+      .card {
+        padding: 20px 16px
+      }
+
+      .price {
+        font-size: 28px;
+        min-width: 96px
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important
+      }
+    }
+
+    .vintage {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      max-width: 60ch
+    }
+
+    .hero {
+      margin-top: 26px;
+      padding: 20px 22px;
+      border-left: 3px solid var(--pipe);
+      background: #F4F7F8;
+      border-radius: 0 12px 12px 0
+    }
+
+    .hero .tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--pipe);
+      display: block;
+      margin-bottom: 8px
+    }
+
+    .hero p {
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: #3A3340;
+      max-width: 60ch
+    }
+
+    .flagbox {
+      margin-top: 26px;
+      padding: 20px 22px;
+      border-left: 3px solid var(--flag);
+      background: #FBF3F4;
+      border-radius: 0 12px 12px 0
+    }
+
+    .flagbox .tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--flag);
+      display: block;
+      margin-bottom: 8px
+    }
+
+    .flagbox p {
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: #3A3340;
+      max-width: 60ch
+    }
+
+    .flagbox p+p {
+      margin-top: 12px
+    }
+
+    /* BACK NAV */
+    .backnav {
+      background: rgba(255, 253, 249, .88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100
+    }
+
+    .backnav-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .back-link {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color .15s ease
+    }
+
+    .back-link:hover {
+      color: var(--ink)
+    }
+
+    .back-link svg {
+      flex-shrink: 0
+    }
+
+    .backnav-sep {
+      color: var(--line);
+      font-size: 16px
+    }
+
+    .backnav-title {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="backnav" aria-label="Site navigation">
+    <div class="backnav-inner">
+      <a href="index.html" class="back-link" id="back-to-home">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M12 7H2M6 3L2 7l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        All stories
+      </a>
+      <span class="backnav-sep" aria-hidden="true">/</span>
+      <span class="backnav-title">Finance &middot; Payments</span>
+    </div>
+  </nav>
+  <div class="wrap">
+
+    <header>
+      <p class="eyebrow">Data in context &middot; Axel Niyonsaba &middot; 2026</p>
+      <h1>Who really gets paid when you buy something online</h1>
+      <p class="lede">Five industry reports, one finding, explained with a $20 watch. No finance background needed.
+        Questions answered at the bottom.</p>
+      <p class="vintage">Figures are 2021 actuals with 2026 forecasts, published in 2022 and read in 2026. The forecast
+        columns are a five-year-old projection of the present, not a measurement of it.</p>
+    </header>
+
+    <!-- 1. WHO'S WHO -->
+    <section>
+      <p class="step">Step 1 &middot; the cast</p>
+      <h2>Five parties, and you notice one</h2>
+      <p class="say">You buy a watch from an online shop. It feels like two parties: you and the shop. There are five.
+      </p>
+      <div class="card">
+        <div class="scroll"><svg id="cast" role="img"
+            aria-label="Five parties in an online payment: you, the shop, the shop's software, the payments company, and the bank."></svg>
+        </div>
+        <p class="cap">Bain &amp; Company and Bain Capital, 2022, figure 2, p. 7, payments column: a customer buys a
+          sweater from their favourite store through the Shop app. Shop Pay is the software platform, Stripe powers the
+          payment, and Wells Fargo or PNC acts as acquirer for Stripe. Bain counts four participants and Visa counts
+          three; neither framework gives the shop itself a box, though the shop is who the fee comes out of.</p>
+      </div>
+      <p class="say">The <b>shop's software</b> is the tool the seller runs their business on. Sometimes it puts its
+        name on the checkout button, which is why Shop Pay is the one company in this chain you might notice. The
+        <b>payments company</b> makes the card work. The <b>bank</b> is licensed to hold money and never speaks to you.
+      </p>
+      <p class="say">This arrangement has a name: <b>embedded finance</b>. A financial service, delivered inside
+        something that isn't a bank. The &ldquo;pay in four instalments&rdquo; button at checkout is the same idea.</p>
+    </section>
+
+    <!-- 2. THE FEE -->
+    <section>
+      <p class="step">Step 2 &middot; the money</p>
+      <h2>A small fee comes out of every sale</h2>
+      <p class="say">You pay $20. You always pay $20. The fee comes out of what the <b>shop</b> receives, not out of
+        your pocket.</p>
+      <div class="card">
+        <div class="sliderbox">
+          <span class="price" id="price">$20</span>
+          <input id="slider" type="range" min="4" max="100" value="20" step="4" aria-label="Price of the item">
+          <span class="cap" style="border:none;padding:0;margin:0">drag</span>
+        </div>
+        <div class="scroll"><svg id="fee" role="img"
+            aria-label="The fee on a sale drawn to scale, with the right-hand end of the bar enlarged to show how it splits between the shop's software and the payments company."></svg>
+        </div>
+        <p class="cap">Bain 2022, p. 11. Embedded consumer payments carried an aggregate take rate of around 75 basis
+          points in 2021, shared between the software platform and the payments company. A basis point is one hundredth
+          of one per cent. The bar is drawn to scale; the panel is a magnified detail, not a rescaled bar.</p>
+      </div>
+      <p class="say">Fifteen cents on a $20 watch. Tiny. But American shoppers spent <b>$1.7 trillion</b> this way in
+        2021, and those cents added up to <b>$12 billion</b>.</p>
+    </section>
+
+    <!-- 3. THE FINDING -->
+    <section>
+      <p class="step">Step 3 &middot; the finding</p>
+      <h2>One fee is shrinking and the other is not</h2>
+      <p class="say">Here is what each company keeps out of every $100 that moves through it.</p>
+      <div class="card">
+        <div class="scroll"><svg id="drop" role="img"
+            aria-label="The payments company's take rate falls from 38 to about 20 basis points while the shop software's take rate stays roughly flat near 40."></svg>
+        </div>
+        <p class="cap">Bain 2022, p. 12: platform revenue more than doubles to $14 billion with take rates remaining
+          largely flat, while enabler revenue rises only slightly to $7 billion, with take rates falling from an average
+          of 38 to about 20 basis points due to increased competition. The 2021 platform figure is drawn as a range
+          because Bain's own numbers for that year disagree; see the questions below. The 2026 figures are $14bn and
+          $7bn over $3.5 trillion of volume. Bain states this fall in a sentence and draws it in none of its twelve
+          figures: the six segment charts plot revenue, volume and penetration, never the take rate itself.</p>
+      </div>
+      <div class="hero">
+        <span class="tag">The one chart</span>
+        <p>If you look at one thing on this page, look at this. It puts the two companies on a single axis so the reader
+          does the comparison without being told what to conclude: one bar halves, the other does not move. It uses the
+          same unit a reader can already picture from step 2, cents per $100, rather than percentages or basis points in
+          the label. And it shows the uncertainty where the uncertainty is, in the bar, instead of hiding it in a
+          footnote.</p>
+      </div>
+      <p class="say">Nearly half gone on one side, nothing on the other. The reason is competition: shops can swap one
+        payments company for another fairly easily, so they compete on price. They cannot easily swap the software their
+        whole business runs on.</p>
+      <div class="flagbox">
+        <span class="tag">Where Bain disagrees with Bain</span>
+        <p>Figure 5, on page 11, lists <b>compressing margins for platforms and enablers</b> as one of three drivers
+          behind the growth it shows. The text on page 12 says the opposite about one of them: platform take rates
+          remain largely flat, and only the payments company's fall.</p>
+        <p>The chart and the prose disagree about which layer is being squeezed, which is the exact question this page
+          exists to answer. Read the charts alone and both layers look under pressure. Read the sentences and only one
+          is.</p>
+      </div>
+    </section>
+
+    <!-- 4. THE TWIST -->
+    <section>
+      <p class="step">Step 4 &middot; the twist</p>
+      <h2>Twice the work, almost the same money</h2>
+      <p class="say">Between 2021 and 2026, Bain forecasts the money flowing through these systems to <b>more than
+          double</b>, from $1.7 trillion to $3.5 trillion. So both companies handle twice as much.</p>
+      <p class="say">Only one of them ends up better off.</p>
+      <div class="card">
+        <div class="scroll"><svg id="split" role="img"
+            aria-label="Shop software revenue more than doubles to 14 billion dollars while the payments company's revenue rises from about 6 billion to 7 billion."></svg>
+        </div>
+        <p class="cap">Bain 2022, pp. 11&ndash;12 and figure 5. The two shared about $12bn in 2021 and Bain forecasts
+          $14bn for platforms and $7bn for payments companies by 2026. The exact 2021 split is not stated and cannot be
+          recovered: 38 basis points of $1.7 trillion gives the payments company $6.5bn, an even split gives $6.0bn.
+          Both readings are drawn. The platform more than doubles either way; the payments company rises 8 to 17 per
+          cent either way.</p>
+      </div>
+      <div class="punch">
+        <b>The payments company doubles the money it moves and earns almost nothing extra.</b> Its fee halved at the
+        same rate its volume grew, so the two cancel out. The shop's software keeps its fee and takes the growth
+        instead.
+      </div>
+      <p class="say">You can check this without trusting anyone: 20 basis points of $3.5 trillion is $7 billion, 40
+        basis points is $14 billion, and the two add up to the $21 billion Bain states for 2026. The total fee on a sale
+        falls over the five years, from about 75 basis points to about 60, and all of the fall lands on one layer.</p>
+      <p class="say">Why the difference? The software owns the customer. A shop can swap its payments company; it can't
+        easily swap the tool its whole business runs on. Whoever the customer belongs to sets the price.</p>
+    </section>
+
+    <!-- 5. THE REST OF THE MARKET -->
+    <section>
+      <p class="step">Step 5 &middot; the rest of the market</p>
+      <h2>Does the squeeze happen everywhere?</h2>
+      <p class="say">Everything so far has been about one segment: paying for a watch with a card. Bain sizes five
+        others. If fees were being competed down across embedded finance generally, they should all be falling.</p>
+      <p class="say">Tap a segment to see what it is and what happened to its fee.</p>
+      <div class="card">
+        <div class="segpick">
+          <div class="seggroup">
+            <span class="seglabel">Measured per $100 moved</span>
+            <div class="segbtns" id="grp-moved"></div>
+          </div>
+          <div class="seggroup">
+            <span class="seglabel">Measured per $100 lent</span>
+            <div class="segbtns" id="grp-lent"></div>
+          </div>
+        </div>
+        <div class="scroll"><svg id="segchart" role="img"
+            aria-label="Fee kept by the selected segment in 2021 and 2026."></svg></div>
+        <p class="scalewarn" id="scalewarn"></p>
+        <div class="segnote">
+          <p class="what" id="seg-what"></p>
+          <p class="then" id="seg-then"></p>
+          <p class="src" id="seg-src"></p>
+        </div>
+      </div>
+      <p class="say">The two groups above cannot be compared with each other, which is why they are separated and why
+        the axis relabels when you cross between them. A lender earning nine per cent once on a loan and a processor
+        earning 0.38 per cent on every pound that moves, forever, are not in the same business.</p>
+      <div class="punch">
+        <b>Only the plain payments processor loses nearly half its fee.</b> Buy now pay later and point-of-sale lending
+        soften a little, and Bain's own ranges are wide enough that both could be unchanged. The shop's software is the
+        only layer that ends up better off.
+      </div>
+      <p class="say">So the squeeze is not general. It lands hardest where the service is most easily swapped for an
+        identical one, which is the plainest, most commoditised link in the chain. That is the same explanation as
+        before, tested against five more segments instead of asserted from one.</p>
+    </section>
+
+    <!-- 6. SO WHAT -->
+    <section>
+      <p class="step">Step 6 &middot; why it matters</p>
+      <h2>Same market, two very different bets</h2>
+      <p class="say">Anyone reading only Bain's charts sees a market growing from <b>$22 billion to $51 billion</b>, a
+        compound rate of 19 per cent a year, and concludes that everything in it is worth owning.</p>
+      <p class="say">The fee tells a second story sitting underneath. Growth is real, and it is not being shared. One
+        layer runs twice as hard to stand still.</p>
+      <p class="say">That is the entire argument of this page, and it took reading the sentences between Bain's charts
+        to find it.</p>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <p class="step">Questions</p>
+      <h2>Things people ask me about this</h2>
+      <p class="say" style="margin-bottom:26px">These are the real questions I was asked while explaining it. If a chart
+        needs a paragraph of defence, it usually means the chart is wrong, so I have kept the charts simple and put the
+        defence here.</p>
+
+      <div class="faq">
+        <details>
+          <summary>Did you find anything wrong in the reports?</summary>
+          <p>One contradiction and several smaller things. The contradiction is the one above: Bain's figure 5 names
+            compressing margins for platforms and enablers as a driver, while its page 12 text says platform take rates
+            stay largely flat and only the enabler's compress.</p>
+          <p>Bain's printed growth percentages also disagree with its own dollar figures in three places. Point-of-sale
+            lending is labelled +75% but $4.2bn to $7.5bn computes to +79%. Buy now pay later is labelled +350% against
+            $0.9bn to $4.0bn, which is +344%. Banking and cards is labelled +440% against $2bn to $11bn, which is +450%.
+            The dollar figures are displayed rounded, so Bain could fairly say the percentages come from unrounded
+            inputs, and the gaps are small enough for that to be the explanation.</p>
+          <p>Two of the six segment charts measure something narrower than the other four while looking identical:
+            figures 7 and 8 are labelled enabler revenues only, figures 5, 6, 9 and 10 are platform and enabler revenues
+            combined. And the 2021 consumer payments figures cannot all hold at once, which is the next question.</p>
+        </details>
+
+        <details>
+          <summary>Why is 2021 drawn as a range and 2026 as a number?</summary>
+          <p>Because Bain gives four figures for 2021 that do not fit together. The total is $12 billion. The aggregate
+            take rate is around 75 basis points, but 75 basis points of $1.7 trillion is $12.75 billion. The two layers
+            are said to take just under 40 basis points each, yet the payments company is separately given 38, which
+            leaves the platform on about 33.</p>
+          <p>So the honest 2021 picture is a range: the payments company earned between $6.0bn and $6.5bn and the
+            platform earned the remainder. Nothing in the argument turns on which reading you take, and saying so in the
+            chart is more useful than picking one and footnoting the doubt. The 2026 figures are stated outright and
+            reconcile exactly, so they are drawn as numbers.</p>
+        </details>
+
+        <details>
+          <summary>Did you check the other four reports as closely?</summary>
+          <p>Yes, and two things stood out. Deloitte's chart 1 plots 7, 11 and 15 per cent on an axis labelled revenue
+            growth, which reads as measurement. The source line underneath shows it is a survey of 150 brand decision
+            makers reporting what they expect over the next two, five and ten years. That is an expectation drawn as a
+            fact, and the axis label should say so.</p>
+          <p>Munich Re's slide 7 blends four separate research houses into a single projection curve to 2030 with a
+            shaded band around it, and does not indicate which source produced which part of the range. A reader cannot
+            tell whether the band is disagreement between sources or uncertainty within one of them. Neither report is
+            dishonest. Both are cases where the caption should carry something it doesn't.</p>
+        </details>
+
+        <details>
+          <summary>Can I trust these numbers?</summary>
+          <p>Where it matters, they hold up, and I checked rather than assumed. The 2026 figures multiply out: 20 basis
+            points of $3.5 trillion is $7 billion for the payments company, 40 basis points is $14 billion for the
+            platform, and the two sum to the $21 billion Bain states. The 2021 figures do not reconcile as cleanly,
+            which is why this page draws that year as a range.</p>
+          <p>This is also not a neutral source. One of the authors is a partner at Bain Capital, which invests in this
+            market. The same applies to the other four: Visa, Munich Re, Deloitte and PayPal Ventures all sell into the
+            markets they are sizing. Sound analysis, interested parties.</p>
+        </details>
+
+        <details>
+          <summary>Are these figures current?</summary>
+          <p>No, and the page says so at the top. These are 2021 actuals with forecasts for 2026, published in 2022 and
+            read in 2026. The forecast columns are a five-year-old projection of the present rather than a measurement
+            of it. Anyone using them today should check them against what actually happened.</p>
+        </details>
+
+        <details>
+          <summary>What is embedded finance, in one sentence?</summary>
+          <p>Getting a financial service from a company that isn't a bank, inside something you were already doing. The
+            &ldquo;pay in four instalments&rdquo; button at an online checkout is the clearest example. You never
+            applied to a bank; the lending happened inside the shop.</p>
+        </details>
+
+        <details>
+          <summary>Does the fee come out of my money?</summary>
+          <p>No. You pay the price on the label. The fee is deducted from what the seller receives. On a $20 watch the
+            shop gets about $19.85.</p>
+        </details>
+
+        <details>
+          <summary>Banks still hold the money. What are they actually losing?</summary>
+          <p>Not deposits. Your money stays in a bank. What they lose is the relationship, and everything they used to
+            sell on the back of it.</p>
+          <p>When you banked with one bank directly, it could offer you a loan next year, then a mortgage. Sitting
+            invisibly behind someone else's checkout, it holds a balance and knows nothing else about you. Bain's own
+            phrase for what is left is a low-margin, low-growth business.</p>
+        </details>
+
+        <details>
+          <summary>Isn't the payments company just an unnecessary middleman?</summary>
+          <p>No, and this surprised me. Card payments always had middlemen. Before, a shop had to find them itself: Bain
+            describes getting approved by an acquiring bank as a process that could take months.</p>
+          <p>What changed is that someone now assembles the whole chain for you. The plumbing is the same. The
+            difference is that the software company arranging it now takes a cut, which is what makes it embedded
+            finance rather than just payments.</p>
+        </details>
+
+        <details>
+          <summary>If I run an online shop, would I have to connect to every bank in the world?</summary>
+          <p>No, and this is exactly the problem the payments companies exist to solve. You connect to one. The card
+            networks already sit between all the banks, so your customer's bank and yours never need to know each other.
+          </p>
+          <p>What a company like Stripe adds on top is doing that in many countries at once, plus the local payment
+            methods that sit outside the card networks. In this region, mobile money matters more than cards, and that
+            is where a local provider often beats a global one.</p>
+        </details>
+
+        <details>
+          <summary>So should a small shop switch away from its payments company?</summary>
+          <p>Nothing in these reports suggests it should, and a small shop is not who any of this is aimed at. The
+            competition Bain describes is between large companies over who sits in the chain, not over any individual
+            seller.</p>
+          <p>The exception is local coverage. If your buyers pay by mobile money, a local provider does something a
+            global one cannot, and that is a real reason to move.</p>
+        </details>
+
+        <details>
+          <summary>What does Bain tell banks to do about it?</summary>
+          <p>Three things, treated as a portfolio rather than a choice: defend the customers you have, get inside
+            someone else's platform so their sellers become your customers, or go and build something in a new industry.
+          </p>
+          <p>The concrete lever is credit risk. Bain's figures on page 16 show that lending without carrying the risk
+            earns 50 to 200 basis points, while the entity bearing the credit risk earns 6 to 10 per cent of the
+            principal on merchant cash advances. Banks already have the money and the risk skills, and nobody else in
+            the chain wants that job.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <h2 style="font-size:26px">Sources</h2>
+      <p style="font-size:15.5px;color:var(--body);line-height:1.6;margin-top:12px;max-width:62ch">Five reports: Bain
+        &amp; Company with Bain Capital 2022, Visa Consulting and Analytics 2023, Munich Re 2023, Deloitte 2022, PayPal
+        Ventures. Every figure traced to a page, and Bain's charts cited by figure number.</p>
+      <div class="contact">
+        <span>Axel Niyonsaba</span>
+        <span><a href="mailto:axelniyo@outlook.com">axelniyo@outlook.com</a></span>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      "use strict";
+      var NS = "http://www.w3.org/2000/svg";
+      var SHOP = "#C6642A", PIPE = "#2E7D8F", BANK = "#5A5262", INK = "#161318",
+        MUTED = "#8A838F", LINE = "#EAE4DC", FLAG = "#A33449",
+        PAST = "#DED7CD", BEIGE = "#F1EBE1", HAIR = "#CFC7BC";
+      var MONO = '"IBM Plex Mono", monospace', SANS = '"Inter", sans-serif',
+        SERIF = '"Fraunces", Georgia, serif';
+
+      function n(t, a, x) {
+        var e = document.createElementNS(NS, t);
+        for (var k in a) if (a[k] !== null && a[k] !== undefined) e.setAttribute(k, a[k]);
+        if (x !== undefined) e.textContent = x; return e;
+      }
+      function clear(s) { while (s.firstChild) s.removeChild(s.firstChild); }
+
+      /* diagonal hatch, used wherever a value is a range rather than a point */
+      function hatch(svg, id) {
+        var d = n("defs", {}), p = n("pattern", {
+          id: id, width: 7, height: 7,
+          patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)"
+        });
+        p.appendChild(n("rect", { width: 7, height: 7, fill: "#F3EEE7" }));
+        p.appendChild(n("line", { x1: 0, y1: 0, x2: 0, y2: 7, stroke: HAIR, "stroke-width": 2.6 }));
+        d.appendChild(p); svg.appendChild(d);
+        return "url(#" + id + ")";
+      }
+
+      /* ---------- 1. the cast ---------- */
+      (function () {
+        var svg = document.getElementById("cast");
+        var W = 700, H = 214; svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+        var cast = [
+          { t: ["You"], s: "pay $20", plain: true, ex: "" },
+          { t: ["The shop"], s: "receives $19.85", plain: true, ex: "the seller" },
+          { t: ["The shop's", "software"], s: "takes a cut", c: SHOP, ex: "e.g. Shop Pay" },
+          { t: ["The payments", "company"], s: "takes a cut", c: PIPE, ex: "e.g. Stripe" },
+          { t: ["The bank"], s: "holds the licence", c: BANK, ex: "e.g. Wells Fargo" }
+        ];
+        var bw = 128, gap = (W - bw * cast.length) / (cast.length - 1), y = 52, bh = 78;
+
+        cast.forEach(function (c, i) {
+          var x = i * (bw + gap);
+          svg.appendChild(n("rect", {
+            x: x, y: y, width: bw, height: bh, rx: 11,
+            fill: c.plain ? "#fff" : c.c, stroke: c.plain ? (i === 0 ? LINE : HAIR) : c.c,
+            "stroke-width": c.plain ? 1.5 : 0
+          }));
+          var tc = c.plain ? INK : "#fff", sc = c.plain ? MUTED : "rgba(255,255,255,.85)";
+          if (c.t.length === 1) {
+            svg.appendChild(n("text", {
+              x: x + bw / 2, y: y + 31, "text-anchor": "middle", fill: tc,
+              "font-family": SANS, "font-size": 14.5, "font-weight": 600
+            }, c.t[0]));
+            svg.appendChild(n("text", {
+              x: x + bw / 2, y: y + 53, "text-anchor": "middle", fill: sc,
+              "font-family": SANS, "font-size": 12.5
+            }, c.s));
+          } else {
+            svg.appendChild(n("text", {
+              x: x + bw / 2, y: y + 26, "text-anchor": "middle", fill: tc,
+              "font-family": SANS, "font-size": 14.5, "font-weight": 600
+            }, c.t[0]));
+            svg.appendChild(n("text", {
+              x: x + bw / 2, y: y + 43, "text-anchor": "middle", fill: tc,
+              "font-family": SANS, "font-size": 14.5, "font-weight": 600
+            }, c.t[1]));
+            svg.appendChild(n("text", {
+              x: x + bw / 2, y: y + 64, "text-anchor": "middle", fill: sc,
+              "font-family": SANS, "font-size": 12.5
+            }, c.s));
+          }
+          if (c.ex) svg.appendChild(n("text", {
+            x: x + bw / 2, y: y + bh + 22, "text-anchor": "middle",
+            fill: MUTED, "font-family": MONO, "font-size": 10.5
+          }, c.ex));
+          if (i < cast.length - 1) {
+            var ax = x + bw + 4, ay = y + bh / 2;
+            svg.appendChild(n("line", { x1: ax, y1: ay, x2: ax + gap - 11, y2: ay, stroke: HAIR, "stroke-width": 1.5 }));
+            svg.appendChild(n("path", { d: "M" + (ax + gap - 9) + " " + ay + " l-7 -4 l0 8 Z", fill: HAIR }));
+          }
+        });
+
+        svg.appendChild(n("text", {
+          x: bw + gap, y: 22, fill: SHOP, "font-family": MONO, "font-size": 10.5,
+          "letter-spacing": ".1em"
+        }, "YOU SEE THIS ONE"));
+        svg.appendChild(n("text", {
+          x: 2 * (bw + gap), y: 22, fill: MUTED, "font-family": MONO, "font-size": 10.5,
+          "letter-spacing": ".1em"
+        }, "THESE THREE SIT BEHIND IT"));
+        svg.appendChild(n("text", { x: 0, y: H - 4, fill: MUTED, "font-family": SANS, "font-size": 13 },
+          "You always pay the price on the label. The fee comes out of what the shop receives."));
+      })();
+
+      /* ---------- 2. the fee, drawn to scale with a magnified detail ---------- */
+      (function () {
+        var svg = document.getElementById("fee"), slider = document.getElementById("slider"),
+          price = document.getElementById("price");
+        var RATE = 0.0075;
+
+        /* The slider steps in fours. At 0.75%, a price that is a multiple of 4 gives a
+           fee that is a whole number of cents and two halves that are exact to one
+           decimal place, so the displayed halves always sum to the displayed total and
+           the shop's share is always exact to the cent. No rounding can drift here. */
+        function cents(v) {
+          var c = v * 100;
+          var s = (Math.round(c * 10) / 10).toFixed(1).replace(/\.0$/, "");
+          return s + "c";
+        }
+
+        function draw() {
+          clear(svg);
+          var p = +slider.value;
+          price.textContent = "$" + p;
+          var total = p * RATE, half = total / 2;
+
+          var W = 700, H = 250; svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+
+          var barY = 56, barH = 44;
+          var feeW = W * RATE;              /* 5.25px at true scale */
+          var feeX = W - feeW;
+
+          /* the bar, true scale */
+          svg.appendChild(n("rect", { x: 0, y: barY, width: W, height: barH, rx: 8, fill: BEIGE }));
+          svg.appendChild(n("rect", { x: feeX, y: barY, width: feeW / 2, height: barH, fill: SHOP }));
+          svg.appendChild(n("rect", { x: feeX + feeW / 2, y: barY, width: feeW / 2, height: barH, fill: PIPE }));
+
+          svg.appendChild(n("text", {
+            x: 0, y: 30, fill: MUTED, "font-family": MONO, "font-size": 10.5,
+            "letter-spacing": ".1em"
+          }, "YOU PAY $" + p));
+          svg.appendChild(n("text", {
+            x: 14, y: barY + 28, fill: INK, "font-family": SANS, "font-size": 15,
+            "font-weight": 600
+          }, "the shop keeps $" + (p - total).toFixed(2)));
+          svg.appendChild(n("text", {
+            x: W, y: 30, "text-anchor": "end", fill: INK, "font-family": SANS,
+            "font-size": 14, "font-weight": 600
+          }, "the whole fee is " + cents(total)));
+
+          /* the window on the bar that the panel below enlarges: the last 1% */
+          var win = W * 0.01, winX = W - win;
+          svg.appendChild(n("rect", {
+            x: winX, y: barY - 4, width: win, height: barH + 8, fill: "none",
+            stroke: "#9C9288", "stroke-width": 1, "stroke-dasharray": "3 2"
+          }));
+
+          /* the panel: that window at 100x */
+          var panX = 350, panW = 350, panY = 152, panH = 44, k = panW / win;
+          svg.appendChild(n("rect", { x: panX, y: panY, width: panW, height: panH, rx: 6, fill: BEIGE }));
+          var fx = panX + (feeX - winX) * k, fw = feeW * k;
+          svg.appendChild(n("rect", { x: fx, y: panY, width: fw / 2, height: panH, fill: SHOP }));
+          svg.appendChild(n("rect", { x: fx + fw / 2, y: panY, width: fw / 2, height: panH, fill: PIPE }));
+          svg.appendChild(n("rect", {
+            x: panX, y: panY, width: panW, height: panH, rx: 6, fill: "none",
+            stroke: "#9C9288", "stroke-width": 1, "stroke-dasharray": "3 2"
+          }));
+
+          svg.appendChild(n("line", {
+            x1: winX, y1: barY + barH + 4, x2: panX, y2: panY,
+            stroke: "#9C9288", "stroke-width": 1, "stroke-dasharray": "3 2"
+          }));
+          svg.appendChild(n("line", {
+            x1: W, y1: barY + barH + 4, x2: panX + panW, y2: panY,
+            stroke: "#9C9288", "stroke-width": 1, "stroke-dasharray": "3 2"
+          }));
+
+          svg.appendChild(n("text", {
+            x: panX, y: panY - 12, fill: MUTED, "font-family": MONO,
+            "font-size": 10.5, "letter-spacing": ".1em"
+          }, "THE LAST 1% OF THE BAR, ENLARGED 50 TIMES"));
+
+          /* who gets what */
+          var lx = 0, ly = 178;
+          [[SHOP, "the shop's software", half], [PIPE, "the payments company", half]].forEach(function (r, i) {
+            var yy = ly + i * 24;
+            svg.appendChild(n("rect", { x: lx, y: yy - 10, width: 13, height: 13, rx: 3, fill: r[0] }));
+            svg.appendChild(n("text", {
+              x: lx + 21, y: yy, fill: r[0], "font-family": SANS, "font-size": 13.5,
+              "font-weight": 600
+            }, r[1] + " takes " + cents(r[2])));
+          });
+          svg.appendChild(n("text", { x: lx, y: ly + 56, fill: MUTED, "font-family": SANS, "font-size": 13 },
+            "About 37.5 basis points each, which is 0.375% of the sale."));
+          svg.appendChild(n("text", { x: 0, y: H - 4, fill: MUTED, "font-family": MONO, "font-size": 10.5 },
+            "the bar is to scale: the whole fee is 0.75% of the sale, which is why it needs a magnifier"));
+        }
+        slider.addEventListener("input", draw);
+        draw();
+      })();
+
+      /* ---------- 3. the two take rates ---------- */
+      (function () {
+        var svg = document.getElementById("drop");
+        var W = 700, H = 294; svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+        var HATCH = hatch(svg, "hatch-drop");
+
+        var MAX = 45, base = 186, maxH = 126, PL = 54;
+        function y(v) { return base - maxH * (v / MAX); }
+
+        /* gridlines first, so bars sit on top */
+        [0, 10, 20, 30, 40].forEach(function (v) {
+          svg.appendChild(n("line", {
+            x1: PL, y1: y(v), x2: W, y2: y(v),
+            stroke: v === 0 ? HAIR : LINE, "stroke-width": v === 0 ? 1.5 : 1
+          }));
+          svg.appendChild(n("text", {
+            x: PL - 10, y: y(v) + 4, "text-anchor": "end", fill: MUTED,
+            "font-family": MONO, "font-size": 10.5
+          }, v + "c"));
+        });
+
+        svg.appendChild(n("text", {
+          x: 0, y: 20, fill: MUTED, "font-family": MONO, "font-size": 10.5,
+          "letter-spacing": ".1em"
+        }, "CENTS KEPT PER $100 THAT MOVES THROUGH"));
+
+        var bw = 88;
+        var groups = [
+          {
+            name: "The payments company", c: PIPE, x: 100,
+            a: { v: 38, lab: "2021 actual", txt: "38" },
+            b: { v: 20, lab: "2026 forecast", txt: "20" },
+            verdict: "nearly half gone", vc: FLAG
+          },
+          {
+            name: "The shop's software", c: SHOP, x: 412,
+            a: { lo: 33, hi: 38, lab: "2021, range", txt: "33\u201338" },
+            b: { v: 40, lab: "2026 forecast", txt: "40" },
+            verdict: "roughly flat", vc: MUTED
+          }
+        ];
+
+        groups.forEach(function (g) {
+          var x1 = g.x, x2 = g.x + bw + 26;
+
+          /* 2021: grey means past, everywhere on this page */
+          if (g.a.v !== undefined) {
+            svg.appendChild(n("rect", { x: x1, y: y(g.a.v), width: bw, height: base - y(g.a.v), rx: 6, fill: PAST }));
+          } else {
+            svg.appendChild(n("rect", { x: x1, y: y(g.a.lo), width: bw, height: base - y(g.a.lo), rx: 6, fill: PAST }));
+            svg.appendChild(n("rect", { x: x1, y: y(g.a.hi), width: bw, height: y(g.a.lo) - y(g.a.hi), fill: HATCH }));
+            svg.appendChild(n("line", {
+              x1: x1, y1: y(g.a.hi), x2: x1 + bw, y2: y(g.a.hi),
+              stroke: HAIR, "stroke-width": 1.5
+            }));
+          }
+          var topA = (g.a.v !== undefined) ? y(g.a.v) : y(g.a.hi);
+          svg.appendChild(n("text", {
+            x: x1 + bw / 2, y: topA - 14, "text-anchor": "middle", fill: "#6E6659",
+            "font-family": SERIF, "font-size": 29, "font-weight": 700
+          }, g.a.txt));
+          svg.appendChild(n("text", {
+            x: x1 + bw / 2, y: base + 20, "text-anchor": "middle", fill: MUTED,
+            "font-family": MONO, "font-size": 10.5
+          }, g.a.lab));
+
+          /* 2026: the actor's own colour */
+          svg.appendChild(n("rect", { x: x2, y: y(g.b.v), width: bw, height: base - y(g.b.v), rx: 6, fill: g.c }));
+          svg.appendChild(n("text", {
+            x: x2 + bw / 2, y: y(g.b.v) - 14, "text-anchor": "middle", fill: g.c,
+            "font-family": SERIF, "font-size": 29, "font-weight": 700
+          }, g.b.txt));
+          svg.appendChild(n("text", {
+            x: x2 + bw / 2, y: base + 20, "text-anchor": "middle", fill: MUTED,
+            "font-family": MONO, "font-size": 10.5
+          }, g.b.lab));
+
+          /* group name and verdict */
+          svg.appendChild(n("text", {
+            x: x1 + bw + 13, y: base + 46, "text-anchor": "middle", fill: INK,
+            "font-family": SANS, "font-size": 15, "font-weight": 600
+          }, g.name));
+          svg.appendChild(n("text", {
+            x: x1 + bw + 13, y: base + 68, "text-anchor": "middle", fill: g.vc,
+            "font-family": SANS, "font-size": 14, "font-weight": 600
+          }, g.verdict));
+        });
+
+        svg.appendChild(n("rect", { x: PL, y: H - 14, width: 16, height: 9, fill: HATCH }));
+        svg.appendChild(n("text", { x: PL + 24, y: H - 6, fill: MUTED, "font-family": MONO, "font-size": 10.5 },
+          "hatched = a range, because Bain's own 2021 figures disagree"));
+      })();
+
+      /* ---------- 4. the split ---------- */
+      (function () {
+        var svg = document.getElementById("split");
+        var W = 700, H = 322; svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+        var HATCH = hatch(svg, "hatch-split");
+
+        var PL = 232, PW = W - PL - 104, MAX = 16;
+        function x(v) { return PL + (v / MAX) * PW; }
+
+        var rows = [
+          {
+            name: "The shop's software", lo: 5.5, hi: 6.0, b: 14, c: SHOP,
+            lab: "$5.5\u20136.0bn", blab: "$14bn", verdict: "more than doubles on either reading"
+          },
+          {
+            name: "The payments company", lo: 6.0, hi: 6.5, b: 7, c: PIPE,
+            lab: "$6.0\u20136.5bn", blab: "$7bn", verdict: "up 8 to 17 per cent on either reading"
+          }
+        ];
+
+        /* scale */
+        [0, 4, 8, 12, 16].forEach(function (v) {
+          svg.appendChild(n("line", {
+            x1: x(v), y1: 34, x2: x(v), y2: H - 34, stroke: v === 0 ? HAIR : LINE,
+            "stroke-width": v === 0 ? 1.5 : 1
+          }));
+          svg.appendChild(n("text", {
+            x: x(v), y: H - 18, "text-anchor": "middle", fill: MUTED,
+            "font-family": MONO, "font-size": 10.5
+          }, "$" + v + "bn"));
+        });
+
+        svg.appendChild(n("text", {
+          x: PL, y: 20, fill: MUTED, "font-family": MONO, "font-size": 10.5,
+          "letter-spacing": ".1em"
+        }, "MONEY EARNED PER YEAR"));
+
+        rows.forEach(function (r, i) {
+          var y = 66 + i * 118;
+          svg.appendChild(n("text", {
+            x: 0, y: y + 4, fill: INK, "font-family": SANS, "font-size": 16,
+            "font-weight": 600
+          }, r.name));
+
+          /* 2021 as a range */
+          svg.appendChild(n("rect", { x: PL, y: y - 9, width: x(r.lo) - PL, height: 24, rx: 5, fill: PAST }));
+          svg.appendChild(n("rect", { x: x(r.lo), y: y - 9, width: x(r.hi) - x(r.lo), height: 24, fill: HATCH }));
+          svg.appendChild(n("line", { x1: x(r.hi), y1: y - 9, x2: x(r.hi), y2: y + 15, stroke: HAIR, "stroke-width": 1.5 }));
+          svg.appendChild(n("text", {
+            x: x(r.hi) + 10, y: y + 8, fill: "#6E6659", "font-family": MONO,
+            "font-size": 12
+          }, r.lab));
+          svg.appendChild(n("text", { x: 0, y: y + 26, fill: MUTED, "font-family": MONO, "font-size": 10.5 }, "2021"));
+
+          /* 2026 */
+          var y2 = y + 42;
+          svg.appendChild(n("rect", { x: PL, y: y2 - 9, width: x(r.b) - PL, height: 24, rx: 5, fill: r.c }));
+          svg.appendChild(n("text", {
+            x: x(r.b) + 10, y: y2 + 8, fill: r.c, "font-family": MONO, "font-size": 12,
+            "font-weight": 500
+          }, r.blab));
+          svg.appendChild(n("text", { x: 0, y: y2 + 26, fill: MUTED, "font-family": MONO, "font-size": 10.5 },
+            "2026 forecast"));
+
+          svg.appendChild(n("text", {
+            x: PL, y: y2 + 52, fill: r.c, "font-family": SANS, "font-size": 15,
+            "font-weight": 600
+          }, r.verdict));
+        });
+
+        svg.appendChild(n("text", { x: 0, y: H - 2, fill: MUTED, "font-family": MONO, "font-size": 10.5 },
+          "both handle $1.7tn in 2021 and $3.5tn in 2026: the same volume, the same five years"));
+      })();
+
+      /* ---------- 5. the rest of the market, one segment at a time ---------- */
+      (function () {
+        var svg = document.getElementById("segchart");
+        if (!svg) return;
+        var HATCH = hatch(svg, "hatch-seg");
+
+        var MOVED = "moved", LENT = "lent";
+        var SEGS = [
+          {
+            key: "pay", label: "Consumer payments \u2192 the payments company", den: MOVED, c: PIPE,
+            a: { lo: 0.38, hi: 0.38, kind: "stated" }, b: { lo: 0.20, hi: 0.20, kind: "stated" }, dp: 2,
+            what: "The company that makes the card work when you buy something online. Stripe is the example Bain uses.",
+            then: "Its fee falls from 38 to about 20 basis points. Nearly half gone, and both ends of that are printed in the report rather than worked out.",
+            src: "Bain 2022, p. 12. Both figures stated."
+          },
+          {
+            key: "soft", label: "Consumer payments \u2192 the shop's software", den: MOVED, c: SHOP,
+            a: { lo: 0.326, hi: 0.375, kind: "derived" }, b: { lo: 0.40, hi: 0.40, kind: "derived" }, dp: 3,
+            what: "The tool the shop runs its whole business on, like Shopify. It also takes a cut, because it arranged the chain in the first place.",
+            then: "Its fee rises, by between 7 and 23 per cent depending on which of Bain's conflicting 2021 figures you start from. It rises on every reading.",
+            src: "Bain 2022, pp. 11\u201312. Derived, so shown to three decimals: rounding it would break the arithmetic."
+          },
+          {
+            key: "bnpl", label: "Buy now, pay later \u2192 the enabler", den: MOVED, c: PIPE,
+            a: { lo: 1.50, hi: 1.80, kind: "stated" }, b: { lo: 1.30, hi: 1.50, kind: "stated" }, dp: 2,
+            what: "The \u201cpay in four instalments\u201d button at checkout. You pay no interest. The shop pays a fee to whoever fronts the money.",
+            then: "Softens a little, from 150\u2013180 down to 130\u2013150 basis points. The ranges overlap, so on the most generous reading nothing changed at all.",
+            src: "Bain 2022, p. 14. Both ranges stated."
+          },
+          {
+            key: "pos", label: "Point-of-sale lending \u2192 the enabler", den: LENT, c: PIPE,
+            a: { lo: 9, hi: 11, kind: "stated" }, b: { lo: 8, hi: 9, kind: "stated" }, dp: 0,
+            what: "Borrowing at the till for something expensive, a sofa or a fridge, over six or twelve months. Unlike buy now pay later, this one charges you interest.",
+            then: "Eases from 9\u201311 per cent of the loan to 8\u20139. Again the ranges touch, so the fall could be as much as 27 per cent or as little as nothing.",
+            src: "Bain 2022, p. 16. Both ranges stated."
+          },
+          {
+            key: "bizplat", label: "Business lending \u2192 the platform, no risk", den: LENT, c: SHOP,
+            a: { lo: 0.5, hi: 2.0, kind: "stated" }, b: null, dp: 2,
+            what: "The software platform arranges a loan for the shop but puts none of its own money at risk. It earns an arranging fee.",
+            then: "50 to 200 basis points of the loan. Bain gives no year for this figure, so there is nothing to compare it against and this page does not pretend otherwise.",
+            src: "Bain 2022, p. 16. Stated, no year given."
+          },
+          {
+            key: "bizrisk", label: "Business lending \u2192 whoever carries the risk", den: LENT, c: BANK,
+            a: { lo: 6, hi: 10, kind: "stated" }, b: null, dp: 0,
+            what: "Whoever actually lends the money and loses it if the shop fails. That exposure is what the large percentage is paying for.",
+            then: "6 to 10 per cent of the loan on a merchant cash advance. Far more than anyone earns for moving money, and for a completely different reason: this one can lose.",
+            src: "Bain 2022, p. 16. Stated, no year given."
+          }
+        ];
+
+        var lastDen = null, current = 0;
+
+        function fmt(v, dp) { return v.toFixed(dp); }
+
+        function draw(i) {
+          var s = SEGS[i];
+          while (svg.firstChild) svg.removeChild(svg.firstChild);
+          HATCH = hatch(svg, "hatch-seg");
+
+          var W = 700, H = 232; svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+          var MAX = s.den === MOVED ? 2 : 12;
+          var ticks = s.den === MOVED ? [0, 0.5, 1, 1.5, 2] : [0, 3, 6, 9, 12];
+          var PW = W - 150;
+          function x(v) { return (v / MAX) * PW; }
+
+          ticks.forEach(function (t) {
+            svg.appendChild(n("line", {
+              x1: x(t), y1: 34, x2: x(t), y2: 158,
+              stroke: t === 0 ? HAIR : LINE, "stroke-width": t === 0 ? 1.5 : 1
+            }));
+            svg.appendChild(n("text", {
+              x: x(t), y: 176, "text-anchor": "middle", fill: MUTED,
+              "font-family": MONO, "font-size": 10.5
+            }, fmt(t, s.den === MOVED ? 1 : 0)));
+          });
+
+          svg.appendChild(n("text", {
+            x: 0, y: 20, fill: MUTED, "font-family": MONO, "font-size": 10.5,
+            "letter-spacing": ".1em"
+          },
+            s.den === MOVED ? "CENTS KEPT PER $100 OF TRANSACTION VALUE"
+              : "CENTS KEPT PER $100 OF LOAN PRINCIPAL"));
+
+          function bar(row, val, yy, col, tag) {
+            if (!val) return;
+            var h = 30;
+            svg.appendChild(n("rect", { x: 0, y: yy, width: x(val.lo), height: h, rx: 5, fill: col }));
+            if (val.hi > val.lo) {
+              svg.appendChild(n("rect", { x: x(val.lo), y: yy, width: x(val.hi) - x(val.lo), height: h, fill: HATCH }));
+              svg.appendChild(n("line", {
+                x1: x(val.hi), y1: yy, x2: x(val.hi), y2: yy + h,
+                stroke: HAIR, "stroke-width": 1.5
+              }));
+            }
+            var txt = val.hi > val.lo ? fmt(val.lo, s.dp) + "\u2013" + fmt(val.hi, s.dp) : fmt(val.lo, s.dp);
+            svg.appendChild(n("text", {
+              x: x(val.hi) + 10, y: yy + 20, fill: col, "font-family": MONO,
+              "font-size": 12.5, "font-weight": 500
+            }, txt));
+            svg.appendChild(n("text", { x: 0, y: yy - 6, fill: MUTED, "font-family": MONO, "font-size": 10.5 }, tag));
+          }
+
+          if (s.b) {
+            bar(0, s.a, 52, PAST, "2021 actual");
+            bar(1, s.b, 110, s.c, "2026 forecast");
+          } else {
+            bar(0, s.a, 80, PAST, "no year given in the source");
+          }
+
+          svg.appendChild(n("rect", { x: 0, y: H - 14, width: 16, height: 9, fill: HATCH }));
+          svg.appendChild(n("text", { x: 24, y: H - 6, fill: MUTED, "font-family": MONO, "font-size": 10.5 },
+            "hatched = the report gives a range, not a single figure"));
+
+          document.getElementById("seg-what").textContent = s.what;
+          document.getElementById("seg-then").textContent = s.then;
+          document.getElementById("seg-src").textContent = s.src;
+
+          var warn = document.getElementById("scalewarn");
+          if (lastDen && lastDen !== s.den) {
+            warn.textContent = s.den === LENT
+              ? "The scale changed. This segment is measured per $100 lent, not per $100 moved."
+              : "The scale changed. This segment is measured per $100 moved, not per $100 lent.";
+          } else {
+            warn.textContent = "";
+          }
+          lastDen = s.den;
+
+          var all = document.querySelectorAll(".segbtns button");
+          for (var k = 0; k < all.length; k++) {
+            var on = Number(all[k].getAttribute("data-seg")) === i;
+            all[k].setAttribute("aria-pressed", on ? "true" : "false");
+            all[k].style.color = on ? SEGS[i].c : "";
+          }
+          current = i;
+        }
+
+        SEGS.forEach(function (s, i) {
+          var host = document.getElementById(s.den === MOVED ? "grp-moved" : "grp-lent");
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("data-seg", i);
+          btn.setAttribute("aria-pressed", "false");
+          btn.textContent = s.label;
+          btn.addEventListener("click", function () { draw(i); });
+          host.appendChild(btn);
+        });
+
+        draw(0);
+      })();
+
+    })();
+  </script>
+
+</body>
+
+</html>

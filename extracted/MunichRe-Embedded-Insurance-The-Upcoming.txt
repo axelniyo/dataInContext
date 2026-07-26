@@ -1,0 +1,458 @@
+--- PAGE 1 ---
+Copyright: Siarhei/ Adobe Stock
+Embedded Insurance – The upcoming
+revenue stream
+November 2023
+
+--- PAGE 2 ---
+Jan
+Agenda
+Trends and A realm of opportunities GCU solutions
+Market dynamics and challenges
+Case illustrations:
+-Atlax
+-OEMs
+Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 2
+
+--- PAGE 3 ---
+Jan
+Where is the market at?
+
+--- PAGE 4 ---
+Jan
+Context and legacy of Embedded Insurance in the P&C sector
+Embedded Insurance is not (at all) a new concept
+First embedded car
+insurance sold by Chrysler Apparition of a multitude
+in partnership with First Bancassurance of retail embedded
+Palmetto Fire Insurance product soldin France insurance products.
+1920s 1980s 2010s
+1940s 1990s 2020s
+and beyond
+First travel insurance over Existing models
+the counter at New York went online
+Subject of
+International Airport
+today‘s webinar
+Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 4
+
+--- PAGE 5 ---
+Jan
+What do we mean by Embedded Insurance today?
+Digital, customized, with or without opt-out
+Embedded Insurance in one simplified diagram And a few examples:
+Embedded offer Without opt-out:
+Car-sharing motor coverage Credit protection sold by
+Product/Service + Insurance product sold by mobility provider certain banks
+(car, airline ticket etc.) (w/h opt-out)
+With opt-out:
+Sold via a digital platform
+Motor Insurance Electronic device Appliance
+sold via digital extended warranty protection sold by
+platform at the sold by online energy providers
+Customer
+Data flow vehicle PoS retailers
+Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 5
+
+--- PAGE 6 ---
+Jan
+Trends turbo-charging the growth of EI
+A blend of evolving technologies and business landscape changes
+Digitalization
+Advanced
+pricing methods
+External
+data
+API
+Technology
+Business landscape
+Consumer
+preference
+eCommerce
+Sharing-
+economy
+Strategic
+partnership
+Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 6
+
+--- PAGE 7 ---
+Massimo
+Embedded Insurance to become a big slice of the P&C sector
+Yet its growth rate will be influenced by key factors
+Over USD 500bn GWP potential by 2030 Largest influencing factors
+Billion (USD)
+Partnership and ecosystem
+1000
+800 Consumer behaviour
+600
+Data privacy & regulation
+400
+Technological advancement
+200
+These factors play a crucial role in accelerating
+0
+2022 2023 2024 2025 2026 2027 2028 2029 2030 the market growth of embedded insurance
+Sources: DataHorizzon Research, 2023 ; Synpulse, 2022 ; Grand View Research, 2022 ; Torrance, 2022 Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 7
+
+--- PAGE 8 ---
+Massimo
+A twofold growth effect
+Gaining market shares and new business creation
+Potential EU P&C distribution channels evolution New insurance opportunities to be addressed:
+Motor ancillaries Credit
+100%
+easier opt-in options at the point The strong shift from B2B trade to
+of sale. eCommerce is increasing the rate
+of insured business.
+80%
+60%
+Online retail Property
+1-click away to add an extended many renters/owners do not
+40%
+warranty to a purchased good. cover their assets and are not
+offered an insurance product as
+part of their application process
+20%
+0%
+2023 2024 2025 2026 2027 2028 2029 2030 And many additional examples in Personal Accident
+and Travel LoBs.
+Agents and branches Embedded Other
+Sources: Insurance Monitor, 2023, Insurance Information Institute 2022 ; Torrance, 2022 ; Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 8
+
+--- PAGE 9 ---
+Jan
+Zoom: Embedded Insurance in Credit
+Atlax 360: Talaria's embedded credit insurance partnership in Spain
+Atlax Use Case at a glance
+The challenge
+▪+ SMEs historically with limited access to suitable trade
+credit insurance
+▪+ Traditional credit insurance is very costly to administer –
+even small companies need up to 1 FTE to manage
+the product
+▪+ Due to high sales and risk analysis costs, it is also a
+challenge for credit insurers to tap into the SME segment
+The solution
+▪+ Yndika's connection to the user's ERP system allows a
+high degree ofautomationof the product
+▪+ The product can also be customized very flexibly to the
+customer's needs
+▪+ In addition, Yndika offers an order to cash system that
+greatly optimizes credit insurance processes
+Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 9
+
+--- PAGE 10 ---
+Jan
+Talaria is embedding its white-label solutions directly into the
+ecosystem of its distribution partners
+Distribution ▪ Talaria to provide
+partner Banking
+receivables financing and
+information
+insurance of SMEs based
+Software platform Cloud-basedstorage on own risk scoring and
+Partner’s of distribution partner andprocessing
+limit system (“Risk Engine”)
+SME Invoicing
+information
+▪ Distribution model
+One-click ▪ Singleinvoice Secure data
+embedded in platform
+“invoice- ▪ Factoring-as-a-Service exchange
+to-cash” ▪ Processmanagement via API partnerships
+Data,sentiment
+and behavioral ▪ Fully integrated solution for
+analysis
+non-recourse B2B factoring
+Claims Insurance and
+Talaria and trade credit insurance
+management financingproduct
+Debtor andhandling designandpricing engine Machine
+Business learning ▪ Investors can be insured on
+a transactional basis
+Insurancecover Funding
+External investors
+Smart combination and ownership of real-time payment behavior data, machine learning approaches
+and expertise in risk management is key for a solid and successful solution
+Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 10
+
+--- PAGE 11 ---
+Falk
+Zoom: Embedded Insurance in the Automotive sector
+Motor insurance becoming an integral part of the OEM offering
+Electrification and Increasing importance Continuous changes Increasing importance Increasing competition Stronger focus on
+Advanced Driver of digital products and from ownership to of direct sales and about customer (new) profit pools
+Assistance Systems data partnerships usership models of agency model access and loyalty across entire vehicle
+vehicles lifecycle
+Insurance becomes Innovative insurance Insurance becomes Insurance solutions OEM as vertical, Keep customer in
+more complexand products integrate car an integral part of are embeddedin the insurance offers touch- after-sales network
+requires technological and behavioral data usage/mobility digital sale and pointsand enhances and maximize cus-
+expertise via car’s connectivity services customer journey brand experience tomerlifetime value
+Mobility trends lead to an increasing importance of a consistent and integrated customer experience
+for motor insurance
+Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 11
+
+--- PAGE 12 ---
+Falk
+OEMs developing sophisticated collaboration models
+Collaboration models with insurance partners (Europe as example)
+Value creation
+Value gap coming from
+(e.g., ROI) capital cost, regulatory
+issues, complexity…
+Roles
+Role of OEM Opportunistic data provider Strategic captive insurance agent Pan-European platform Holistic own risk carrier
+Description ▪ Focus on monetarization of data ▪ Current model with different insurance ▪ Unlock an ecosystem interplay and ▪ Set up of a fully fledged insurance
+generated with OEMs partners across the EU establish new services/new business includingown risk carrier
+▪ No insurance offering at all ▪ Potential levers: harmonization of modelsfor mobility ▪ Internalizemaximum of the steps of
+▪ Insurersas data vendees insurance partners, digitizationof ▪ Model explored by some players as the insurance value chain
+application/claims, leverage data, etc. easier than owning an insurer
+Indicative + Lean operations/low-cost base + Established business model + Orchestratorof an ecosystem play + Orchestratorof an ecosystem play
+assessment + Focus on OEM’s core competence + Value enhancements possible + Scaleopportunityacross markets + 100% capture ofeconomic value
+- Limited value creation potential - Complexitydue to many partners + Focuson OEM experience - Need for new(actuarial) competences
+- No ecosystem play opportunity - Limited ecosystem play opportunity - Initial effort required and complexity - Effortin initial set up and run
+aligning stakeholders
+Increasing level of integration
+and strategic relevance
+Global Consulting | Pan-European insurance platform June 2023 12
+
+--- PAGE 13 ---
+Falk
+A realm of opportunities and challenges
+
+--- PAGE 14 ---
+Falk
+Benefits: from enhanced customer experience to enriched data access
+Enhanced Customer Active, Innovative and Additional revenue stream and Data Partnership and
+Experience and Access Customized Insurance cross-selling opportunities Improved Analytics
+▪ Embedded solution in ▪ Product factory for ▪ Address untapped ▪ Development of
+the customer journey innovative insurance insurance markets insurer/provider
+for sale and post-sale solutions ecosystems
+▪ Identify and take
+▪ Consistent customer ▪ Customized and locally advantage of new value ▪ New consumer behavioral
+experience adaptable insurance and profit pools through insights
+fitting new and evolving co-creation with partner
+▪ Customer front-end ▪ Enhanced analysis to
+business models
+and regular touchpoints improve pricing, con-
+version & engagement
+Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 14
+
+--- PAGE 15 ---
+Massimo
+Yet, many challenges lay on the way
+Pre-launch On-going
+Value-chain challenges
+Product Data & Customer Claims
+Regulatory Partnership UW results
+design integration experience handling
+Overarching challenges
+Resources Multi-national coverage Growth Vs. excellence trade-off
+Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 15
+
+--- PAGE 16 ---
+Massimo
+Challenges on the use of data
+Data availability Data access/collection Data quality Data analysis
+Situational data
+Transactional data
+Providers and risk carriers Issues to tackle
+User data
+deal with static and dynamic data ▪ Governance
+Data points
+Product data to analyze users connected ▪ Client acceptance
+▪ Data processing
+insurance policies
+Behavioral data ▪ GDPR
+▪ Etc.
+Telematics data
+Parametric data
+Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 16
+
+--- PAGE 17 ---
+Massimo
+Alignment of interest and establishing partnerships is key
+Embedded Insurance is not only a distribution play
+Are you ready across the value chain?
+Product design Pricing Risk selection Distribution platform
+Rating engine Claims handling Steering & Monitoring Digital journeys
++
+Risk carrier Provider
+The carrier’s role can range from a simple OEM, utility company, online retailer,
+capacity provider to an essential orchestrator mobility service provider, etc.
+Bespoke EI product
+End customer
+Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 17
+
+--- PAGE 18 ---
+Falk
+Solutions
+From designing operating models to AI data interpretation
+
+--- PAGE 19 ---
+Falk
+GCU has an extensive experience on Embedded Insurance
+Reach out to our team of experts
+Global Consulting provides support as a strategic adviser with its technical experts and
+domain expertise, and as an implementer by exploring opportunities and assisting to set up
+the operating model.
+As the Global Consulting Unit of
+Munich Re, we support in
+navigating the challenges ahead. We enable clients through our technical product excellence acrossthe insurance value
+chain from product development, underwriting, pricing and claims.
+Our Embedded Insurance
+solution team is fit to help
+We support the entire orchestration, providing a blueprint for implementation and working
+businesses of all sizes integrate hands-on to bring a product to market.
+insurance into their products and
+services seamlessly.
+As our partners scale, we actively monitor and steer the portfolio. Our experts can further
+support our partners to enrich and understand the entire data landscape, as well as
+Through our support, businesses strengthen the decision-making process.
+can improve customer
+Through its Munich Re network, Global Consulting also offers access to Managing General
+experience, increase revenue
+Agents (MGAs), Third-Party Claims Administrators (TPAs) or proven insurance infrastructure
+and mitigate risks. providers.
+Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 19
+
+--- PAGE 20 ---
+Munich Re Global
+Consulting and
+Talaria
+Copyright: Siarhei/ Adobe Stock
+
+--- PAGE 21 ---
+Massimo
+Insurance Solutions: Global expertise | Local teams
+Serving your needs along the primary insurance value chain
+London
+Munich
+New York
+Beijing
+Mumbai
+Bogota
+Singapore
+Johannesburg
+Sydney
+Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 21
+
+--- PAGE 22 ---
+Massimo
+Global Consulting: delivering your competitive edge
+Leveraging your data, technology and our expertise
+Product
+Development
+Business
+Global domain Insurance Pricing & Impact
+Advisory
+Analytics
+expertise 300+ success stories in
+Data
+more than 60countries
+50+ Primary Insurance
+Technology
+professionals
+9hubs across5
+Underwriting
+continents Claims
+Excellence
+Performance
+Alignment
+500+ years combined
+of Interest
+experience Portfolio
+Management Joint risk sharing with
+12+ languages spoken
+skin in the game
+Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 22
+
+--- PAGE 23 ---
+Massimo
+We have successfully delivered projects across the globe
+Illustrative examples from our project portfolio
+Product Design & Day one Embedding ins. into mobility Portfolio Management
+Pricing Enabling the biggest EU mobility player Framework
+Helped an insurtech entering the market entering the insurance arena with Framework devised for facilitating
+with an innovative fully digital product product design, pricing, claims and profitable and balanced growth
+advanced analytics leveraging market data
+Large bodily injury losses Fraud analytics Digital Product Development
+Improve modelling and governance of Develop predictive claims fraud detection Innovative customer centric and data
+motor TPL pricing by leveraging AutoML model and implement in client’s IT driven product design and
+for UW/ pricing augmentation, data system implementation for the very first digital
+enrichment, and diversified portfolios player in the market
+New generation EV products Expansion of an ins. start-up Fully fledged telematics solution
+Develop bespoke rating and products for Supporting client in market entry Bespoke telematics solution, including
+EV risks leveraging Munich Re’s global strategy, product, pricing and claims. product, pricing and customer
+exposure experience, for top market player in the
+region.
+Optimizing first modular product Innovative products Pricing sophistication
+Helped the biggest insurer in the country Supporting client in end-to-end product Development of advanced motor
+to launch the first modular product, development, including market research, ratebookand telematics product
+running risk models, behavioural models rate making and go to market strategy. development
+and price optimization.
+Global Consulting | Insurance Solutions 9th Oct. 2023 23
+
+--- PAGE 24 ---
+Jan
+With Talaria Munich Re is offering an embedded trade finance &
+insurance solution for businesses
+We are the leading embedded finance solution for businesses
+Vision &
+We are the best option for high-reach, data-rich distribution
+Mission partners to offer SMEs a solution to swiftly convert B2B invoices
+to cash
+Talaria gains a leading share in the vast, but mostly untapped
+Ambition SME factoring and credit insurance profit pool, targeting first the
+German and subsequently the whole European market
+Talaria is one of the top innovation initiatives of Munich Re
+Setting Successful pilots arealready established in Spain &
+Germanywith multiple partners
+Embedded insurance and financing are ideal solutions to serve the B2B SME segment as they can solve
+typical problems such as data transparency or the small-scale nature of sales.
+Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 24
+
+--- PAGE 25 ---
+Moderator
+Check our website to stay up to date
+Charting the way forward
+The next generation of Pricing & Analytics: Electric vehicles Product & Pricing Day1 The future of differential
+pricing actuaries Revolution Or Evolution? How to address this growing The art of sailing by sight pricing in Europe:
+How AutoMLis changing the Survey 2022 -Europe market from an insurance July 2023 Lessons from the UK GIPP
+role of the pricing actuary May 2022 perspective reforms
+July 2021 Sept 2022 July 2023
+Munich Re -Insurance Solutions –Embedded Insurance Webinar 14 November 2023 25
+
+--- PAGE 26 ---
+Moderator
+Contacts
+Dr. Massimo Cavadini
+Senior Executive Partner and Global
+Practice Leader, Insurance Solutions
+MCavadini@munichre.com
+LinkedIn
+Falk Albers
+Partner and Mobility Proposition
+Leader, Insurance Solutions
+FAlbers@munichre.com
+LinkedIn
+Jan Stolley
+Project Manager | Talaria Business
+Development & Partnerships
+JStolley@munichre.com
+LinkedIn
+
+--- PAGE 27 ---
+Disclaimer
+© 2023 Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München
+("Munich Re"). All rights reserved.
+The content of this presentation (including, without limitation, text, pictures, graphics, as well as the
+arrangement thereof) is protected under copyright law and other protective legislation. These materials or
+any portions thereof may be used solely for personal and non-commercial purposes. Any other use requires
+Munich Re’s prior written approval.
+Munich Re has used its discretion, best judgement and every reasonable effort in compiling the information
+and components contained in this presentation. It may not be held liable, however, for the completeness,
+correctness, topicality and technical accuracy of any information contained herein. Munich Re assumes no
+liability with regard to updating the information or other content provided in this presentation or to adapting
+this to conform with future events or developments.
+27

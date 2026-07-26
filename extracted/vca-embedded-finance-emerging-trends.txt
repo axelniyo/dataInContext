@@ -1,0 +1,357 @@
+--- PAGE 1 ---
+Visa Consulting & Analytics (VCA)
+Embedded
+finance
+What are the emerging
+opportunities in this new
+value chain
+
+--- PAGE 2 ---
+EMBEDDED FINANCE | 2
+How can financial institutions and
+digital players capitalize on the growth
+potential
+Companies have long strengthened their value propositions by diversifying payment options for their
+customers at the point of sale: short- and long-term loan options, private-label credit cards or buy-now-
+pay-later (BNPL) deferment options.
+What’s new are the emerging opportunities for financial institutions around embedded finance, which refers to the embedding
+of third-party financial products and services into digital platforms of non-financial companies. The non-financial player acts as a
+distribution channel for the financial service being provided, and the result is a fully integrated, customized experience in-line with
+modern customer expectations.
+Players across the value chain include issuing banks, fintechs, super apps, start-ups, merchants, solution providers, among others,
+are all participants in the embedded-finance value chain.
+In this paper, Visa Consulting & Analytics (VCA) outlines the emerging trends around
+embedded finance and the associated opportunities for financial institutions (FIs).
+© 2023 Visa. All rights reserved.
+
+--- PAGE 3 ---
+EMBEDDED FINANCE | 3
+Three main players in the embedded Plotting the customer journey
+finance value chain
+The native customer journey on these non-banking platforms
+embeds financial services, as a value-add offering, ranging
+across payments, lending, banking, wealth and insurance.
+Providers
+Embedded finance enhances the overall customer experience
+Offer financial products and services through
+on these platforms, positioning financial services in a
+application programming interfaces (APIs)
+frictionless manner at the right step in the journey. Embedded
+finance tends to be most effective when it is offered earlier in
+Enablers the journey and is contextualized to the customer need.
+Interfaces the providers and distributors and
+provides software and regulatory support
+Understanding the mechanics
+Distributors Embedded finance is typically facilitated by a thin stack or a
+Operate the platforms where consumers choose middle layer of software. This acts as a data enabling platform
+to congregate and transact that uniquely offers infrastructure, domain expertise, industry
+licensing certifications, and ready integrations.
+In theory, embedded finance offers these three parties a The platform could be a featured provider (specializing in
+win-win-win scenario: Providers benefit from the low-cost one of the domains across payments, lending, etc.) or a full
+distribution channel; enablers tap into the growing trend stack provider covering all manner of financial services. The
+for convenience and simplicity; distributors create better embedded finance platform connects the financial services
+engagement on their platforms; and end-users gain instant provider (e.g., an FI with Open API architecture) with the
+access to contextualized financial services automatically and distributor (i.e., the non-banking channel) with a set of quick
+in one place. integrations. The financial services could be enriched with an
+open data exchange (e.g., an open banking interface) to bring
+additional value to the integration.
+How embedded finance has evolved in
+recent years
+Early versions of embedded finance typically appeared in
+high-ticket value transactions, such as an airline issuing credit
+cards or insurance, or a car dealership extending auto loans.
+Often, these journeys were fragmented, with the user being
+redirected from merchant’s website to the bank's portal to
+complete the transaction. By contrast, embedded finance is
+today offering real-time frictionless digital experiences, such
+as BNPL in e-commerce platforms and account onboarding
+in a super app, and the financial journey can be completed
+within the non-banking platform with a few clicks.
+© 2023 Visa. All rights reserved.
+
+--- PAGE 4 ---
+EMBEDDED FINANCE | 4
+Six examples of embedded finance
+Embedded In consumer payments, OEM wallets (wallets built by the device's original
+payments manufacturer), have enabled frictionless payments, both online and offline, using
+stored credentials. In B2B payments, payment enablers (a platform that allows
+businesses to issue cards and process payments) have simplified cross-border
+payables and receivables for business customers. Meanwhile, payment facilitators
+(a payment service provider for merchants) have streamlined merchant acceptance
+with quick onboarding, underwriting, and integrating diverse payment methods
+across different geographies.
+Embedded BNPL players have integrated installment solutions at the checkout across both
+lending online and offline channels. Similarly, SMBs have been able to access loans for
+working capital on accounting/ commerce platforms, facilitated by a balance sheet
+lender in the backend.
+Embedded Enablers have offered card issuance capabilities and empower digital platforms
+issuance (e.g., gig economy marketplaces), which, in turn, offer members of their ecosystem
+(e.g., gig workers) virtual cards that can be used for paying and receiving funds.
+Embedded Several interesting models have emerged; for example, in a banking as a service
+deposits (BaaS) partnership with BBVA and Green Dot, Uber provides tools for drivers to
+deposit, track, manage and move money. Meanwhile, Angel List, in partnership with
+Blue Ridge Bank, offers various financial products for start-ups to raise capital and to
+manage funds.
+Embedded Online travel agents and airlines have played the role of a distributer by offering
+insurance travel insurance at checkout when travelers book tickets.
+Embedded wealth Super apps like Alipay have partnered with wealth providers like Vanguard to offer
+management robo-advisory financial planning and mutual fund investment capabilities.
+© 2023 Visa. All rights reserved.
+
+--- PAGE 5 ---
+EMBEDDED FINANCE | 5
+Three trends emerging in embedded
+finance
+VCA has identified three key trends emerging around embedded finance, which have relevance in both
+the consumer and small- to medium-sized business (SMB) markets.
+Trend #1
+Payment solutions Consumers become more willing to buy a product when payment options are deeply
+integrated into the infrastructure of the merchant ecosystem. In their purchasing
+become more deeply
+journeys, they demand maximum personalization and minimum friction. And, in
+embedded and response, many retail brands have taken direct control of payment experiences.
+integrated into the
+For example, building on the popularity of its ride-hailing apps in Southeast Asia,
+merchant ecosystem Grab has developed its own in-house e-wallet solution, Grab Pay, which brings added
+convenience to customers and rewards them for making in-app payments.
+Trend #2
+The demand for Merchants are working on point-of-sale financing solutions by partnering with
+financial institutions who offer via issuer brand or via their BaaS model with white
+unsecured embedded
+label products. Customers can now access the instant credit options that are highly
+finance lending tailored to their requirements based on their transactional and other user data on the
+merchant app.1 This is popular in emerging markets, where there is high demand for
+continues to grow
+alternative and flexible lending solutions.
+Trend #3
+White-label For smaller merchants that may lack the internal resources or the budgets to develop
+their own embedded payment solutions, some third-party players (e.g., payment
+embedded finance
+gateways, prepaid solution providers) offer white-label alternatives.
+payment solutions
+This trend is expected to continue, presenting an opportunity for traditional FIs to
+gather momentum
+partner with third parties to provide bundled solutions. Instead of working with
+multiple payments and financial services partners, many online merchants now
+prefer to work with a single provider offering a portfolio of solutions. By developing
+partnerships with payment gateways, FIs can then provide a valuable white-label
+payment solution to online merchants, bundled with other more traditional solutions
+like offline payments acceptance.
+1. Visa commissioned research for Embedded Finance by BCG Digital Ventures, Nov 2022
+© 2023 Visa. All rights reserved.
+
+--- PAGE 6 ---
+EMBEDDED FINANCE | 6
+Unravelling the embedded finance
+value chain
+Again, the embedded finance value chain generally has three players (the provider, the distributor, and
+the enabler). To understand opportunities in embedded finance, it is worth focusing on some of the
+details.
+Player #1
+The provider
+The provider is a regulated financial institution that holds a license to provide financial
+services. It provides the financial products, operates the risk framework, enables
+access to the last-mile payment infrastructure, holds funds, and can service deposits.
+Increasingly, FIs that want to be included in this space are redesigning their
+architectures, building an API exchange model, and driving data collaboration.
+The embedded finance model gives them an opportunity to serve multiple customer
+segments, merchant platforms, and jurisdictions – via one integration.
+© 2023 Visa. All rights reserved.
+
+--- PAGE 7 ---
+EMBEDDED FINANCE | 7
+Player #2
+The distributor
+The distributor is a non-financial distribution channel and provides the interface from
+which the financial products are offered to end users. Distributors can be classified as
+either platforms or Independent Software Vendors (ISVs).
+Platforms examples:
+Super apps which offer wealth management and personal financial management
+solutions – by partnering with specialist players.
+E-commerce offer customers payment, banking, and lending features by either
+deploying a full-stack model or by playing as a thin-stack frontend provider.
+Gig economy players provide their workers banking and insurance capabilities by
+partnering with external financial balance sheet providers in a full-stack model.
+Independent Software Vendors (ISVs) examples:
+ISVs examples play this role by offering niche solutions to meet the unique needs of a
+given industry. They offer diverse solutions to help a business throughout its lifecycle,
+such as setting up a new entity, managing payments across jurisdictions and payment
+methods, consumer loyalty and employee management, working capital, and
+inventory management, and taxation.
+Functional specialists offer deep solutions in a particular domain such as invoicing,
+expense tracking, managing cash flows, customizing invoices, financial reporting, and
+inventory management.
+© 2023 Visa. All rights reserved.
+
+--- PAGE 8 ---
+EMBEDDED FINANCE | 8
+Player #3
+The enabler
+The enabler is the middle layer that integrates across providers and offers a one-
+stop-shop to distributors. Typically, it will bring together a wide range of offerings
+across payments, insurance, lending, wealth management, issuing, and compliance.
+Examples include:
+Full-stack enablers offer banking as a service (BaaS), which enable businesses to
+build their own financial products on the enabler’s banking platform, such as savings
+or current accounts, integrated digital wallets, debit cards, and children’s prepaid
+cards. The enabler handles the technical and regulatory demands behind the scenes,
+leaving the business to take care of its customers. The enabler’s value offering includes
+regulatory approvals and protection, industry certifications and integrations, and easy
+onboarding with simple seamless API integration.
+Focused enablers service SMBs and corporations by offering a focused banking
+offer like payments. In the face of payments, the enabler offers various infrastructure
+solutions like cross-border payments with local bank acceptance, accounts payable
+and receivable, and virtual accounts. They could also offer card issuance, and revenue/
+financial management features.
+Open banking enablers offer data integration solutions. There are many use-cases
+where financial data is accessed by the enabler to improve service – such as seamless
+onboarding, affordability assessments, customer engagement solutions and, in some
+jurisdictions, embedded payments pulled directly from a bank account.
+© 2023 Visa. All rights reserved.
+
+--- PAGE 9 ---
+EMBEDDED FINANCE | 9
+Financial service providers now
+have multiple routes to distribute
+their services
+Figure 1: Embedded Finance Value Chain
+Banks are exploring alternative partnership routes as an
+alternative to their own banking channels
+Direct-to-customer (D2C) Non-banking channels
+Product
+Financial product and services embedded in end-user interface
+What is offered (PAYMENTS, LENDING, INSURANCE, BANKING)
+End users
+Businesses
+Who is receiving the
+(ENTERPRISE, SMB, MICRO, FINTECH)
+embedded finance service
+Consumer
+(BANKED, THINFILE, UNDERBANKED)
+Distribution channel
+Bank's channels Non-bank platform Bank's channels
+Where the user is having the (PROVIDER DISTRIBUTOR
+experience PROVIDER-OWNED BILATERIAL PARTNERSHIP) (VIA ENABLERS)
+Enabler
+Full-stack provider
+The company that Direct offering Integration
+enables how it works via own via API (more
+Focused solution provider
+channels integrated
+journeys but not
+scalable) Open banking provider
+Providers
+Financial services as an API provider
+Who underwrites the product:
+Regulated FI that is the
+Regulated access and balance sheet provider
+underlying balance sheet
+provider along with other
+financial services
+Key players in embedded finance value chain
+(focus of the document)
+© 2023 Visa. All rights reserved.
+
+--- PAGE 10 ---
+EMBEDDED FINANCE | 10
+Value created for players in the ecosystem
+Figure 2: Value Proposition of Participant
+End User Distribution Enabler Provider
+Channel
+Users gain from access Platforms gain from Enablers access a Providers create
+to financial services secondary source of new business model an alternative
+accross channels revenue (e.g., referral by establishing value distribution
+they frequently fees), data and user exchange between network, scale
+interact with, enjoying ownership, as well FIs and distributors to new verticals/
+reduced cost and risk, as superior user with integrations. segments, be cost-
+and enhanced speed stickiness and loyalty. effective and go-to-
+and transparency. market faster.
+e.g., Consumers, e.g., Market platforms, e.g., Solution providers - e.g., Banks, financial
+businesses super apps and full-stack or focused, and institutions
+independent software open banking providers
+providers
+© 2023 Visa. All rights reserved.
+
+--- PAGE 11 ---
+EMBEDDED FINANCE | 11
+How embedded finance will evolve
+The embedded finance space is set to grow, driven by a combination of emerging user expectations,
+progressive regulatory reforms, and commercial upsides for FIs.
+Globally, embedded finance is expected to expand steadily over the coming years, with a compound annual growth rate of 23.9
+percent, reaching US$776 billion by 2029.2 Over this period, the consumer and commercial category revenues are projected to be
+split 30:70, with the commercial sector growing faster.3
+Embedded finance Driven by evolving user expectations, an increasing public – private focus on financial inclusion,
+will accelerate and strong supply-side economics benefitting FIs and merchants, we believe growth should
+quicken.
+Also, regulators in many geographies are strong supporters of enabling solutions and
+frameworks like open banking.
+Payments and The strong supply-side economics will be particularly apparent in payments and lending –
+lending will emerge leading to disproportionate growth for these use cases.
+as to use cases
+Regarding lending, FIs should retain more than half of the related revenues, simply by acting
+as balance sheet providers – yet the acquisition and distribution costs will be borne by other
+players in the value chain.4
+Similarly, in payments, FIs should retain around a third of the related revenues – with a higher
+share available to players who enhance their customer experiences or carry additional risks.4
+2. Fintech Futures, Global Embedded Finance Markets and Investment Opportunities Report, 2022: https://www.fintechfutures.com/techwire/global-embedded-finance-markets-and-
+investment-opportunities-report-2022-market-is-expected-to-grow-by-39-4-to-surpass-240-billion-in-2022-forecast-to-2029/
+3. Visa Consulting & Analytics 2022-23
+4. Visa commissioned research for Embedded Finance by BCG Digital Ventures, Nov 2022
+© 2023 Visa. All rights reserved.
+
+--- PAGE 12 ---
+EMBEDDED FINANCE | 12
+Functional ISVs and Based on their scale efficiencies, functional or horizontal, ISVs, such as those operating in the
+platform players cloud-based accounting space, should outperform sector-specific players.
+will help accelerate
+For FIs, this means that distribution of embedded finance can be accelerated across many
+distribution industry verticals and that the distributors are likely to expand from a single service to a multi-
+service model.
+Enablers will Increasingly, the enablers will become a one-stop-shop for providers and distributors alike
+provide many-to- which, in turn, will facilitate rapid embedded finance expansion.
+many networks
+They will therefore fulfill a key function in the embedded finance space – providing quick
+abstraction of financial services for FIs and faster, fuller integration for distributors.
+FIs are set to To benefit from the true potential of embedded finance, FIs need to be technically and
+benefit – but will operationally ready, and establish partnerships with the right distributors and enablers.
+need to adapt
+Specifically, it will be necessary for FIs to redefine their channel or go-to-market strategy,
+rapidly become API-ready, and identify target partnerships. Necessary technical capabilities include
+data warehousing, API management, open banking, personalization, and data governance.
+© 2023 Visa. All rights reserved.
+
+--- PAGE 13 ---
+EMBEDDED FINANCE | 13
+About Visa Consulting
+Partnering on next
+steps & Analytics
+For help addressing any of the
+questions raised in this paper,
+please reach out to your Visa We are a global team of 1000+ payments
+Account Executive, who can consultants, data scientists and economists
+schedule time with a VCA team across six continents.
+member. They can also update
+you on the full range of embedded • Our consultants are experts in strategy, product, portfolio
+management, risk, digital and more with decades of experience in the
+finance solutions and partnerships
+payments industry.
+the wider Visa organization has
+been developing. • Our data scientists are experts in statistics, advanced analytics, and
+machine learning, with exclusive access to insights from VisaNet, one
+of the largest payment networks in the world.
+Alternatively, send an email to
+VCA@Visa.com or visit us at • Our economists understand economic conditions impacting
+consumer spending and provide unique and timely insights into global
+Visa.com/VCA
+spending trends.
+Follow VCA on The combination of our deep payments consulting expertise, our economic
+intelligence and our breadth of data allows us to identify actionable insights
+and recommendations that drive better business decisions.
+Case studies, comparisons, statistics, research and recommendations are provided “AS IS” and intended for informational purposes only and should not be relied upon for operational, marketing,
+legal, technical, tax, financial or other advice. Visa Inc. neither makes any warranty or representation as to the completeness or accuracy of the information within this document, nor assumes any
+liability or responsibility that may result from reliance on such information. The Information contained herein is not intended as investment or legal advice, and readers are encouraged to seek the
+advice of a competent professional where such advice is required. When implementing any new strategy or practice, you should consult with your legal counsel to determine what laws and regulations
+may apply to your specific circumstances. The actual costs, savings and benefits of any recommendations, programs or “best practices” may vary based upon your specific business needs and program
+requirements. By their nature, recommendations are not guarantees of future performance or results and are subject to risks, uncertainties and assumptions that are difficult to predict or quantify.
+All brand names, logos and/or trademarks are the property of their respective owners, are used for identification purposes only, and do not necessarily imply product endorsement or affiliation with Visa.
+Visa Public © 2023 Visa. All rights reserved.

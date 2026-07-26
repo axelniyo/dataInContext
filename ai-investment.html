@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axel Niyonsaba &mdash; Everyone can tell you where the AI money went</title>
+  <meta name="description"
+    content="Four charts on the one side of the AI ledger that is audited and the one that is a guess, built from filings and the Stanford AI Index.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFDF9;
+      --card: #FFFFFF;
+      --ink: #161318;
+      --body: #4A4550;
+      --muted: #8A838F;
+      --line: #EAE4DC;
+      --spend: #C6642A;
+      /* money going out, measured */
+      --recog: #2E7D8F;
+      /* cost recognised on the books */
+      --guess: #5A5262;
+      /* the unmeasured side */
+      --flag: #A33449;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 17.5px;
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Fraunces", Georgia, serif;
+      margin: 0;
+      letter-spacing: -.015em
+    }
+
+    p {
+      margin: 0
+    }
+
+    .eyebrow {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    header {
+      padding: 78px 0 40px
+    }
+
+    h1 {
+      font-size: clamp(34px, 5.8vw, 56px);
+      line-height: 1.06;
+      font-weight: 700;
+      margin: 22px 0 0;
+      max-width: 20ch
+    }
+
+    .lede {
+      font-size: 20px;
+      line-height: 1.55;
+      color: var(--body);
+      margin-top: 24px;
+      max-width: 58ch
+    }
+
+    .vintage {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      max-width: 62ch
+    }
+
+    section {
+      padding: 56px 0;
+      border-top: 1px solid var(--line)
+    }
+
+    h2 {
+      font-size: clamp(25px, 3.6vw, 34px);
+      font-weight: 700;
+      line-height: 1.15;
+      max-width: 24ch
+    }
+
+    .step {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px
+    }
+
+    .say {
+      font-size: 17.5px;
+      color: var(--body);
+      margin-top: 18px;
+      max-width: 60ch
+    }
+
+    .say+.say {
+      margin-top: 14px
+    }
+
+    .say b {
+      color: var(--ink);
+      font-weight: 600
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 26px;
+      margin-top: 28px
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible
+    }
+
+    .scroll {
+      overflow-x: auto
+    }
+
+    .scroll>svg {
+      min-width: 480px
+    }
+
+    .cap {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line)
+    }
+
+    .punch {
+      background: #F6F1E8;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-top: 26px;
+      font-size: 18px;
+      line-height: 1.55;
+      color: #3A3340
+    }
+
+    .punch b {
+      font-weight: 600;
+      color: var(--ink)
+    }
+
+    .hero {
+      margin-top: 26px;
+      padding: 20px 22px;
+      border-left: 3px solid var(--recog);
+      background: #F4F7F8;
+      border-radius: 0 12px 12px 0
+    }
+
+    .hero .tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--recog);
+      display: block;
+      margin-bottom: 8px
+    }
+
+    .hero p {
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: #3A3340;
+      max-width: 60ch
+    }
+
+    .flagbox {
+      margin-top: 26px;
+      padding: 20px 22px;
+      border-left: 3px solid var(--flag);
+      background: #FBF3F4;
+      border-radius: 0 12px 12px 0
+    }
+
+    .flagbox .tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--flag);
+      display: block;
+      margin-bottom: 8px
+    }
+
+    .flagbox p {
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: #3A3340;
+      max-width: 60ch
+    }
+
+    .flagbox p+p {
+      margin-top: 12px
+    }
+
+    .faq {
+      border-top: 1px solid var(--line)
+    }
+
+    details {
+      border-bottom: 1px solid var(--line)
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 20px 34px 20px 0;
+      position: relative;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink)
+    }
+
+    summary::-webkit-details-marker {
+      display: none
+    }
+
+    summary::after {
+      content: "+";
+      position: absolute;
+      right: 4px;
+      top: 18px;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--muted)
+    }
+
+    details[open] summary::after {
+      content: "\2013"
+    }
+
+    details p {
+      padding: 0 0 22px;
+      color: var(--body);
+      font-size: 16.5px;
+      max-width: 62ch
+    }
+
+    details p+p {
+      padding-top: 0;
+      margin-top: -8px;
+      padding-bottom: 22px
+    }
+
+    summary:hover {
+      color: var(--spend)
+    }
+
+    footer {
+      padding: 52px 0 80px;
+      border-top: 1px solid var(--line)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 26px;
+      margin-top: 26px
+    }
+
+    .grid h4 {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+      margin: 0 0 8px
+    }
+
+    .grid p {
+      font-size: 15.5px;
+      color: var(--body);
+      line-height: 1.55
+    }
+
+    .contact {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12.5px;
+      color: var(--muted)
+    }
+
+    .contact a {
+      color: var(--recog);
+      text-decoration: none
+    }
+
+    .contact a:hover {
+      text-decoration: underline
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--recog);
+      outline-offset: 3px
+    }
+
+    @media (max-width:600px) {
+      body {
+        font-size: 16.5px
+      }
+
+      .card {
+        padding: 20px 16px
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important
+      }
+    }
+
+    /* BACK NAV */
+    .backnav {
+      background: rgba(255, 253, 249, .88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100
+    }
+
+    .backnav-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .back-link {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color .15s ease
+    }
+
+    .back-link:hover {
+      color: var(--ink)
+    }
+
+    .back-link svg {
+      flex-shrink: 0
+    }
+
+    .backnav-sep {
+      color: var(--line);
+      font-size: 16px
+    }
+
+    .backnav-title {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="backnav" aria-label="Site navigation">
+    <div class="backnav-inner">
+      <a href="index.html" class="back-link" id="back-to-home">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M12 7H2M6 3L2 7l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        All stories
+      </a>
+      <span class="backnav-sep" aria-hidden="true">/</span>
+      <span class="backnav-title">Technology &middot; AI</span>
+    </div>
+  </nav>
+  <div class="wrap">
+
+    <header>
+      <p class="eyebrow">Data in context &middot; Axel Niyonsaba &middot; 2026</p>
+      <h1>Everyone can tell you where the AI money went. Nobody can tell you where the value is.</h1>
+      <p class="lede">One side of this ledger is filed quarterly with the securities regulator. The other has no agreed
+        definition. Four charts on what that does to every headline you have read about an AI bubble.</p>
+      <p class="vintage">Spending figures are from company filings for the four quarters ending March 2026. Investment
+        figures are 2025 actuals from the Stanford AI Index 2026, published 13 April 2026. Forward figures for 2026 are
+        estimates and are labelled as such throughout. Read in July 2026.</p>
+    </header>
+
+    <!-- 1. THE LEDGER -->
+    <section>
+      <p class="step">Step 1 &middot; the ledger</p>
+      <h2>Two numbers, two very different levels of certainty</h2>
+      <p class="say">Every argument about whether AI is worth what is being spent on it comes down to subtracting one
+        number from another. The trouble is that the two numbers are not the same kind of thing.</p>
+      <div class="card">
+        <div class="scroll"><svg id="ledger" role="img"
+            aria-label="The two sides of the AI ledger: spending is reported in filings, while revenue attributable to AI has no agreed definition."></svg>
+        </div>
+        <p class="cap">Left side: property and equipment purchases reported in the cash flow statements of Microsoft,
+          Alphabet, Amazon and Meta. Right side: analyst estimates of revenue attributable to AI, which range from $50bn
+          to $150bn a year depending on how much of cloud growth the analyst chooses to credit to AI.</p>
+      </div>
+      <p class="say">The <b>left</b> is audited, filed on a schedule, and identical whoever reads it. The <b>right</b>
+        is a judgement call that each analyst makes differently and rarely states. Subtracting the second from the first
+        and calling the answer a gap is the single most common move in AI commentary, and it is a measurement minus a
+        guess.</p>
+    </section>
+
+    <!-- 2. THE MEASURED SIDE -->
+    <section>
+      <p class="step">Step 2 &middot; the measured side</p>
+      <h2>The spending is not in dispute</h2>
+      <p class="say">Four companies. Four quarters. You can pull these numbers yourself.</p>
+      <div class="card">
+        <div class="scroll"><svg id="capex" role="img"
+            aria-label="Capital spending of 433.9 billion dollars against reported depreciation of about 149 billion dollars over the four quarters to March 2026."></svg>
+        </div>
+        <p class="cap">Microsoft, Alphabet, Amazon and Meta, four quarters ending March 2026, summed from reported cash
+          flow statements. Capital spending was $433.9bn against roughly $149bn of reported depreciation. One caveat
+          from the source: Amazon's depreciation line also covers capitalised content and operating lease amortisation,
+          so it overstates infrastructure depreciation, which means the true distance between the two bars is wider than
+          shown, not narrower.</p>
+      </div>
+      <p class="say">Spending is running at about <b>2.9 times</b> the depreciation being recognised against it. That is
+        not an accounting irregularity. It is what happens when you buy an asset before it starts working: the
+        depreciation clock does not start until the equipment goes into service, and a great deal of this equipment sits
+        in data centres that are still being built.</p>
+    </section>
+
+    <!-- 3. THE FINDING -->
+    <section>
+      <p class="step">Step 3 &middot; the finding</p>
+      <h2>The cost is not the spending</h2>
+      <p class="say">A data centre earns over five or six years, so comparing one year of spending with one year of
+        revenue is the wrong subtraction. The annual cost of an asset is its depreciation. So put the revenue estimates
+        against that instead.</p>
+      <div class="card">
+        <div class="scroll"><svg id="wall" role="img"
+            aria-label="Estimated AI revenue of 50 to 150 billion dollars against recognised cost of 149 billion dollars today and 211 billion expected in 2026."></svg>
+        </div>
+        <p class="cap">Revenue range: analyst estimates of AI-attributable revenue, $50bn to $150bn annually, the upper
+          end reached only by crediting all incremental cloud growth to AI. Cost today: reported depreciation from the
+          filings above. Cost in 2026: approximately $211bn of depreciation and amortisation expected against 2026
+          spending. The revenue figure and the 2026 cost are both estimates; only the $149bn is filed.</p>
+      </div>
+      <div class="hero">
+        <span class="tag">The one chart</span>
+        <p>This is the chart to look at. It puts a measured number and an estimated range on the same axis and marks
+          which is which, so the reader can see that the answer depends entirely on the guessed one. It uses the annual
+          cost rather than the annual spending, which is the comparison the accounting supports. And it shows the whole
+          revenue range rather than a midpoint, because the range is three times wide and picking a point inside it
+          would be choosing the conclusion.</p>
+      </div>
+      <p class="say">Read it carefully. At the <b>top</b> of the revenue range, AI roughly covers the cost currently on
+        the books. At the <b>bottom</b> of the range it covers about a third of it. And next year's expected cost sits
+        about $61bn beyond the top of the entire range.</p>
+      <div class="flagbox">
+        <span class="tag">The part almost nobody prints</span>
+        <p>That $211bn is only about <b>28 per cent</b> of what these companies plan to spend in 2026. The other roughly
+          $549bn does not appear on an income statement that year at all. It sits on the balance sheet waiting for the
+          assets to enter service.</p>
+        <p>So the cost that revenue has to clear is not falling and it is not finished rising. It goes up 42 per cent in
+          a single year while still accounting for barely a quarter of the spending behind it.</p>
+      </div>
+    </section>
+
+    <!-- 4. THE GUESSED SIDE -->
+    <section>
+      <p class="step">Step 4 &middot; the guessed side</p>
+      <h2>Even the spending has five different answers</h2>
+      <p class="say">If the measured side is so solid, you would expect the forecasts to agree. They do not.</p>
+      <div class="card">
+        <div class="scroll"><svg id="spread" role="img"
+            aria-label="Five published estimates of 2026 hyperscaler capital spending, ranging from 660 to 770 billion dollars."></svg>
+        </div>
+        <p class="cap">Five published figures for the same year. The spread is $110bn, which is larger than the entire
+          upper estimate of annual AI revenue. The differences come from how many companies are counted, whether Oracle
+          is included, and whether the figure is company guidance or a third-party projection. Most articles quoting one
+          of these numbers say which, but not why theirs differs from the others.</p>
+      </div>
+      <p class="say">This matters because the famous gap figures are built on these. A widely circulated estimate of
+        roughly <b>$600bn</b> of annual revenue shortfall, and a financing gap of around <b>$1.5 trillion</b>, are both
+        named analysts' calculations rather than measurements, and both inherit whichever capex figure and whichever
+        revenue definition their author chose.</p>
+    </section>
+
+    <!-- 5. SO WHAT -->
+    <section>
+      <p class="step">Step 5 &middot; why it matters</p>
+      <h2>Where the value is actually being created</h2>
+      <p class="say">The honest answer is that we can locate the spending precisely and the value only roughly, and the
+        gap between those two precisions is wide enough to hold almost any conclusion you want.</p>
+      <p class="say">What can be said with confidence: the money is going into infrastructure, and it is going in faster
+        than the accounting recognises it. What cannot be said with confidence is how much is coming back, because the
+        industry has not agreed what counts.</p>
+      <p class="say">That is not a reason to dismiss the numbers. It is a reason to read which of the two kinds you are
+        being handed. When someone shows you a gap, ask which side of it was filed and which side was estimated.</p>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <p class="step">Questions</p>
+      <h2>Things people ask me about this</h2>
+      <p class="say" style="margin-bottom:26px">If a chart needs a paragraph of defence, the chart is usually wrong. So
+        the charts are simple and the defence lives here.</p>
+
+      <div class="faq">
+        <details>
+          <summary>Did you find anything wrong in the sources?</summary>
+          <p>Not wrong exactly, but two things worth naming. Published 2025 spending for these companies ranges from
+            about $412bn to $448bn, and 2026 estimates from $660bn to $770bn, without the articles quoting them
+            explaining why. The variation is mostly company count and guidance against projection, which is knowable and
+            rarely stated.</p>
+          <p>The larger problem is that most of the commentary on this topic is blogs citing blogs. I found a widely
+            shared piece built on a proprietary investment concentration index with no published methodology, presented
+            alongside real figures as though it carried the same weight. Everything on this page traces to a filing, to
+            the Stanford AI Index, or to a named analyst clearly labelled as an estimate.</p>
+        </details>
+
+        <details>
+          <summary>Why use depreciation as the cost instead of the spending?</summary>
+          <p>Because the asset lasts longer than a year. Servers depreciate over roughly five to six years and buildings
+            over 25 to 40, so charging a full year of construction against a single year of revenue would overstate the
+            cost enormously. Depreciation is the accounting attempt to spread it properly.</p>
+          <p>The catch is that depreciation only begins when an asset enters service. During a build-out that big, the
+            recognised cost lags the real commitment badly, which is exactly what the $211bn against roughly $760bn
+            shows.</p>
+        </details>
+
+        <details>
+          <summary>Isn't this just the bubble argument again?</summary>
+          <p>No, and I deliberately did not make that argument. Whether this is a bubble depends on revenue over the
+            next five years, which nobody on either side can measure yet. This page is about something narrower and
+            checkable: one side of the comparison is audited and the other is not, and most writing on the subject
+            treats them as equally solid.</p>
+          <p>There is a serious optimistic case. Cheaper inference could raise total usage rather than lower total
+            spending, and consensus forecasts do have free cash flow recovering strongly later in the decade. That case
+            depends on the same unmeasured revenue line, which is the point.</p>
+        </details>
+
+        <details>
+          <summary>What would change your mind?</summary>
+          <p>A standard definition of AI-attributable revenue, disclosed by the companies themselves rather than
+            estimated by outsiders. If the hyperscalers broke out an AI revenue line the way they broke out cloud a
+            decade ago, the guessed side of this ledger would become a measured side and this page would stop being
+            interesting.</p>
+        </details>
+
+        <details>
+          <summary>Can I trust these numbers?</summary>
+          <p>The filings figures, yes, with one caveat I have put in the caption: the depreciation line for one of the
+            four companies is broader than infrastructure alone, which makes the gap wider than shown rather than
+            narrower. I would rather understate my own finding than overstate it.</p>
+          <p>The revenue range and the 2026 cost are estimates and are marked as estimates everywhere they appear. The
+            Stanford AI Index is the most neutral source in this field, produced by a committee spanning academia,
+            industry and policy, but it is an aggregator, and its investment data comes from a commercial analytics
+            provider.</p>
+        </details>
+
+        <details>
+          <summary>Are these figures current?</summary>
+          <p>The spending data runs through March 2026 and the investment data covers calendar 2025. Read in July 2026,
+            that makes the 2026 figures forecasts of a year already half over, so anyone using them should check them
+            against the quarters that have since been reported.</p>
+        </details>
+
+        <details>
+          <summary>What is a hyperscaler?</summary>
+          <p>A company operating data centres at a scale where it buys computing capacity by the building rather than by
+            the rack. In practice it means Microsoft, Alphabet, Amazon and Meta, with Oracle sometimes counted as a
+            fifth, which is one reason the spending totals disagree.</p>
+        </details>
+
+        <details>
+          <summary>What did you leave out?</summary>
+          <p>Two things. A widely quoted comparison between total AI investment and the $172bn of annual consumer value
+            the Stanford AI Index estimates for the United States. Those are not the same kind of quantity, one being
+            money into companies and the other an estimate of welfare, so putting them on one axis would mislead.</p>
+          <p>Also the private company revenue figures. Reported run rates for the model developers circulate constantly,
+            but they are not filed, not audited, and not consistently defined, and I could not source them to anything I
+            would put my name to.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <h2 style="font-size:26px">How this was made</h2>
+      <div class="grid">
+        <div>
+          <h4>Sources</h4>
+          <p>Company cash flow statements for Microsoft, Alphabet, Amazon and Meta; the Stanford Institute for
+            Human-Centered AI, AI Index 2026, published 13 April 2026; capital spending tracking from Epoch AI and
+            CreditSights. Every figure traced to a filing, a report, or a named analyst.</p>
+        </div>
+        <div>
+          <h4>Checking</h4>
+          <p>Every ratio recomputed from the underlying figures rather than repeated from an article. One of my own
+            claims failed that check and was corrected: recognised cost rises 42 per cent, not the threefold I first
+            assumed.</p>
+        </div>
+        <div>
+          <h4>Labelling</h4>
+          <p>Filed figures, estimates and derived figures are marked differently in every chart on this page, because
+            the whole argument depends on the reader being able to tell them apart.</p>
+        </div>
+        <div>
+          <h4>Built with</h4>
+          <p>Hand-drawn scalable vector graphics and plain JavaScript, so every mark is a deliberate one. Colours and
+            type would be replaced with a fund's own brand assets.</p>
+        </div>
+      </div>
+      <div class="contact">
+        <span>Axel Niyonsaba</span>
+        <span><a href="mailto:axelniyo@outlook.com">axelniyo@outlook.com</a></span>
+
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      "use strict";
+      var NS = "http://www.w3.org/2000/svg";
+      var SPEND = "#C6642A", RECOG = "#2E7D8F", GUESS = "#5A5262", INK = "#161318",
+        MUTED = "#8A838F", LINE = "#EAE4DC", FLAG = "#A33449",
+        PAST = "#DED7CD", BEIGE = "#F1EBE1", HAIR = "#CFC7BC";
+      var MONO = '"IBM Plex Mono", monospace', SANS = '"Inter", sans-serif',
+        SERIF = '"Fraunces", Georgia, serif';
+
+      function n(t, a, x) {
+        var e = document.createElementNS(NS, t);
+        for (var k in a) if (a[k] !== null && a[k] !== undefined) e.setAttribute(k, a[k]);
+        if (x !== undefined) e.textContent = x; return e;
+      }
+
+      /* hatch marks anything that is an estimate rather than a filed figure */
+      function hatch(svg, id, base) {
+        var d = n("defs", {}), p = n("pattern", {
+          id: id, width: 7, height: 7,
+          patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)"
+        });
+        p.appendChild(n("rect", { width: 7, height: 7, fill: base || "#F3EEE7" }));
+        p.appendChild(n("line", { x1: 0, y1: 0, x2: 0, y2: 7, stroke: HAIR, "stroke-width": 2.6 }));
+        d.appendChild(p); svg.appendChild(d);
+        return "url(#" + id + ")";
+      }
+
+      /* ---------- 1. the two sides of the ledger ---------- */
+      (function () {
+        var svg = document.getElementById("ledger");
+        var W = 700, H = 250; svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+        var HATCH = hatch(svg, "hatch-ledger");
+
+        var bw = 306, gap = W - bw * 2, y = 54, bh = 118;
+
+        /* left: filed */
+        svg.appendChild(n("rect", {
+          x: 0, y: y, width: bw, height: bh, rx: 12, fill: "#fff",
+          stroke: SPEND, "stroke-width": 2
+        }));
+        svg.appendChild(n("text", {
+          x: 0, y: 26, fill: SPEND, "font-family": MONO, "font-size": 10.5,
+          "letter-spacing": ".1em"
+        }, "FILED QUARTERLY, AUDITED"));
+        svg.appendChild(n("text", {
+          x: bw / 2, y: y + 40, "text-anchor": "middle", fill: INK,
+          "font-family": SANS, "font-size": 15, "font-weight": 600
+        }, "What was spent"));
+        svg.appendChild(n("text", {
+          x: bw / 2, y: y + 80, "text-anchor": "middle", fill: SPEND,
+          "font-family": SERIF, "font-size": 38, "font-weight": 700
+        }, "$433.9bn"));
+        svg.appendChild(n("text", {
+          x: bw / 2, y: y + 102, "text-anchor": "middle", fill: MUTED,
+          "font-family": MONO, "font-size": 11
+        }, "one figure, no dispute"));
+
+        /* right: estimated */
+        svg.appendChild(n("rect", {
+          x: bw + gap, y: y, width: bw, height: bh, rx: 12, fill: HATCH,
+          stroke: GUESS, "stroke-width": 2, "stroke-dasharray": "5 3"
+        }));
+        svg.appendChild(n("text", {
+          x: bw + gap, y: 26, fill: GUESS, "font-family": MONO, "font-size": 10.5,
+          "letter-spacing": ".1em"
+        }, "ESTIMATED, NO AGREED DEFINITION"));
+        svg.appendChild(n("text", {
+          x: bw + gap + bw / 2, y: y + 40, "text-anchor": "middle", fill: INK,
+          "font-family": SANS, "font-size": 15, "font-weight": 600
+        }, "What came back"));
+        svg.appendChild(n("text", {
+          x: bw + gap + bw / 2, y: y + 80, "text-anchor": "middle", fill: GUESS,
+          "font-family": SERIF, "font-size": 38, "font-weight": 700
+        }, "$50\u2013150bn"));
+        svg.appendChild(n("text", {
+          x: bw + gap + bw / 2, y: y + 102, "text-anchor": "middle", fill: MUTED,
+          "font-family": MONO, "font-size": 11
+        }, "a threefold spread"));
+
+        /* the subtraction everyone performs */
+        svg.appendChild(n("text", {
+          x: bw + gap / 2, y: y + bh / 2 + 6, "text-anchor": "middle", fill: HAIR,
+          "font-family": SERIF, "font-size": 30, "font-weight": 700
+        }, "\u2212"));
+
+        svg.appendChild(n("line", { x1: 0, y1: y + bh + 28, x2: W, y2: y + bh + 28, stroke: LINE, "stroke-width": 1 }));
+        svg.appendChild(n("text", {
+          x: 0, y: y + bh + 50, fill: INK, "font-family": SANS, "font-size": 14,
+          "font-weight": 600
+        }, "Subtracting the right from the left is a measurement minus a guess."));
+        svg.appendChild(n("text", { x: 0, y: y + bh + 70, fill: MUTED, "font-family": SANS, "font-size": 13 },
+          "Both sides get printed to the same number of decimal places anyway."));
+      })();
+
+      /* ---------- 2. spending against recognised cost, from filings ---------- */
+      (function () {
+        var svg = document.getElementById("capex");
+        var W = 700, H = 252; svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+
+        var MAX = 460, base = 182, maxH = 126, PL = 66;
+        function y(v) { return base - maxH * (v / MAX); }
+
+        [0, 100, 200, 300, 400].forEach(function (v) {
+          svg.appendChild(n("line", {
+            x1: PL, y1: y(v), x2: W, y2: y(v),
+            stroke: v === 0 ? HAIR : LINE, "stroke-width": v === 0 ? 1.5 : 1
+          }));
+          svg.appendChild(n("text", {
+            x: PL - 10, y: y(v) + 4, "text-anchor": "end", fill: MUTED,
+            "font-family": MONO, "font-size": 10.5
+          }, "$" + v + "bn"));
+        });
+
+        svg.appendChild(n("text", {
+          x: 0, y: 20, fill: MUTED, "font-family": MONO, "font-size": 10.5,
+          "letter-spacing": ".1em"
+        }, "FOUR QUARTERS TO MARCH 2026, FROM CASH FLOW STATEMENTS"));
+
+        var bars = [
+          { v: 433.9, c: SPEND, lab: "Capital spending", sub: "property and equipment purchased", txt: "$433.9bn" },
+          { v: 149.0, c: RECOG, lab: "Recognised cost", sub: "depreciation on the income statement", txt: "$149bn" }
+        ];
+        var bw = 176, x0 = 150, gapx = 150;
+        bars.forEach(function (b, i) {
+          var x = x0 + i * (bw + gapx);
+          svg.appendChild(n("rect", { x: x, y: y(b.v), width: bw, height: base - y(b.v), rx: 7, fill: b.c }));
+          svg.appendChild(n("text", {
+            x: x + bw / 2, y: y(b.v) - 14, "text-anchor": "middle", fill: b.c,
+            "font-family": SERIF, "font-size": 30, "font-weight": 700
+          }, b.txt));
+          svg.appendChild(n("text", {
+            x: x + bw / 2, y: base + 22, "text-anchor": "middle", fill: INK,
+            "font-family": SANS, "font-size": 14.5, "font-weight": 600
+          }, b.lab));
+          svg.appendChild(n("text", {
+            x: x + bw / 2, y: base + 40, "text-anchor": "middle", fill: MUTED,
+            "font-family": MONO, "font-size": 10.5
+          }, b.sub));
+        });
+
+        var ax = x0 + bw + 14, ax2 = x0 + bw + gapx - 14, ay = y(433.9) + 30;
+        svg.appendChild(n("line", { x1: ax, y1: ay, x2: ax2 - 8, y2: ay, stroke: FLAG, "stroke-width": 1.6 }));
+        svg.appendChild(n("path", { d: "M" + ax2 + " " + ay + " l-9 -4.5 l0 9 Z", fill: FLAG }));
+        svg.appendChild(n("text", {
+          x: (ax + ax2) / 2, y: ay - 12, "text-anchor": "middle", fill: FLAG,
+          "font-family": SANS, "font-size": 14, "font-weight": 600
+        }, "2.9 times"));
+
+        svg.appendChild(n("text", { x: 0, y: H - 6, fill: MUTED, "font-family": MONO, "font-size": 10.5 },
+          "both figures filed; the depreciation line is broader than infrastructure, so the distance is wider than shown"));
+      })();
+
+      /* ---------- 3. the cost line against the revenue range ---------- */
+      (function () {
+        var svg = document.getElementById("wall");
+        var W = 700, H = 322; svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+        var HATCH = hatch(svg, "hatch-wall");
+
+        var MAX = 250, PL = 0, PW = W - 96;
+        function x(v) { return PL + (v / MAX) * PW; }
+
+        /* scale */
+        [0, 50, 100, 150, 200, 250].forEach(function (v) {
+          svg.appendChild(n("line", {
+            x1: x(v), y1: 40, x2: x(v), y2: 224, stroke: v === 0 ? HAIR : LINE,
+            "stroke-width": v === 0 ? 1.5 : 1
+          }));
+          svg.appendChild(n("text", {
+            x: x(v), y: 244, "text-anchor": "middle", fill: MUTED,
+            "font-family": MONO, "font-size": 10.5
+          }, "$" + v + "bn"));
+        });
+        svg.appendChild(n("text", {
+          x: 0, y: 20, fill: MUTED, "font-family": MONO, "font-size": 10.5,
+          "letter-spacing": ".1em"
+        }, "PER YEAR"));
+
+        /* the revenue range, hatched because it is an estimate */
+        var ry = 64, rh = 42;
+        svg.appendChild(n("rect", {
+          x: x(50), y: ry, width: x(150) - x(50), height: rh, rx: 6, fill: HATCH,
+          stroke: GUESS, "stroke-width": 1.5, "stroke-dasharray": "5 3"
+        }));
+        svg.appendChild(n("text", {
+          x: x(50) + 10, y: ry + 26, fill: INK, "font-family": SANS,
+          "font-size": 14, "font-weight": 600
+        }, "AI revenue, estimated"));
+        svg.appendChild(n("text", {
+          x: x(150) + 10, y: ry + 26, fill: GUESS, "font-family": MONO,
+          "font-size": 12
+        }, "$50\u2013150bn"));
+
+        /* cost markers */
+        function marker(v, label, sub, col, yy, dash) {
+          svg.appendChild(n("line", {
+            x1: x(v), y1: 52, x2: x(v), y2: 224, stroke: col, "stroke-width": 2.5,
+            "stroke-dasharray": dash || null
+          }));
+          svg.appendChild(n("rect", { x: x(v) - 4, y: yy - 13, width: 8, height: 8, rx: 2, fill: col }));
+          svg.appendChild(n("text", {
+            x: x(v) + 12, y: yy, fill: col, "font-family": SANS, "font-size": 14,
+            "font-weight": 600
+          }, label));
+          svg.appendChild(n("text", {
+            x: x(v) + 12, y: yy + 18, fill: MUTED, "font-family": MONO,
+            "font-size": 10.5
+          }, sub));
+        }
+        marker(149, "Cost today: $149bn", "filed, to March 2026", RECOG, 146);
+        marker(211, "Cost in 2026: $211bn", "estimate for the year", FLAG, 200, "6 4");
+
+        /* the shortfall */
+        var sy = 282;
+        svg.appendChild(n("line", { x1: x(150), y1: sy, x2: x(211), y2: sy, stroke: FLAG, "stroke-width": 1.6 }));
+        svg.appendChild(n("line", { x1: x(150), y1: sy - 5, x2: x(150), y2: sy + 5, stroke: FLAG, "stroke-width": 1.6 }));
+        svg.appendChild(n("line", { x1: x(211), y1: sy - 5, x2: x(211), y2: sy + 5, stroke: FLAG, "stroke-width": 1.6 }));
+        svg.appendChild(n("text", {
+          x: (x(150) + x(211)) / 2, y: sy - 11, "text-anchor": "middle", fill: FLAG,
+          "font-family": SANS, "font-size": 13.5, "font-weight": 600
+        }, "$61bn beyond the top of the range"));
+
+        svg.appendChild(n("rect", { x: 0, y: H - 14, width: 16, height: 9, fill: HATCH }));
+        svg.appendChild(n("text", { x: 24, y: H - 6, fill: MUTED, "font-family": MONO, "font-size": 10.5 },
+          "hatched and dashed = estimate. solid = filed."));
+      })();
+
+      /* ---------- 4. five answers to the same question ---------- */
+      (function () {
+        var svg = document.getElementById("spread");
+        var W = 700, H = 272; svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+        var HATCH = hatch(svg, "hatch-spread");
+
+        var LO = 620, HI = 800, PL = 250, PW = W - PL - 96;
+        function x(v) { return PL + ((v - LO) / (HI - LO)) * PW; }
+
+        [650, 700, 750, 800].forEach(function (v) {
+          svg.appendChild(n("line", { x1: x(v), y1: 36, x2: x(v), y2: 212, stroke: LINE, "stroke-width": 1 }));
+          svg.appendChild(n("text", {
+            x: x(v), y: 232, "text-anchor": "middle", fill: MUTED,
+            "font-family": MONO, "font-size": 10.5
+          }, "$" + v + "bn"));
+        });
+        svg.appendChild(n("text", {
+          x: PL, y: 22, fill: MUTED, "font-family": MONO, "font-size": 10.5,
+          "letter-spacing": ".1em"
+        }, "PUBLISHED ESTIMATES OF 2026 CAPITAL SPENDING"));
+
+        var rows = [
+          { src: "Futurum", note: "5 companies, committed", lo: 660, hi: 690 },
+          { src: "Company guidance", note: "4 companies, summed", lo: 700, hi: 700 },
+          { src: "CreditSights", note: "5 companies", lo: 750, hi: 750 },
+          { src: "Roberts", note: "5 companies", lo: 760, hi: 760 },
+          { src: "Epoch AI", note: "major players", lo: 770, hi: 770 }
+        ];
+        rows.forEach(function (r, i) {
+          var yy = 58 + i * 32;
+          svg.appendChild(n("text", {
+            x: 0, y: yy + 4, fill: INK, "font-family": SANS, "font-size": 13.5,
+            "font-weight": 600
+          }, r.src));
+          svg.appendChild(n("text", { x: 126, y: yy + 4, fill: MUTED, "font-family": MONO, "font-size": 10.5 },
+            r.note));
+          if (r.lo === r.hi) {
+            svg.appendChild(n("circle", {
+              cx: x(r.lo), cy: yy, r: 6.5, fill: GUESS,
+              stroke: "#fff", "stroke-width": 2
+            }));
+            svg.appendChild(n("text", {
+              x: x(r.lo) + 14, y: yy + 4, fill: GUESS, "font-family": MONO,
+              "font-size": 11.5
+            }, "$" + r.lo + "bn"));
+          } else {
+            svg.appendChild(n("rect", {
+              x: x(r.lo), y: yy - 8, width: x(r.hi) - x(r.lo), height: 16, rx: 4,
+              fill: HATCH, stroke: GUESS, "stroke-width": 1.2
+            }));
+            svg.appendChild(n("text", {
+              x: x(r.hi) + 14, y: yy + 4, fill: GUESS, "font-family": MONO,
+              "font-size": 11.5
+            }, "$" + r.lo + "\u2013" + r.hi + "bn"));
+          }
+        });
+
+        /* the spread */
+        var sy = 224;
+        svg.appendChild(n("line", { x1: x(660), y1: sy, x2: x(770), y2: sy, stroke: FLAG, "stroke-width": 1.6 }));
+        [660, 770].forEach(function (v) {
+          svg.appendChild(n("line", { x1: x(v), y1: sy - 5, x2: x(v), y2: sy + 5, stroke: FLAG, "stroke-width": 1.6 }));
+        });
+        svg.appendChild(n("text", {
+          x: (x(660) + x(770)) / 2, y: sy - 10, "text-anchor": "middle", fill: FLAG,
+          "font-family": SANS, "font-size": 13.5, "font-weight": 600
+        }, "$110bn apart"));
+
+        svg.appendChild(n("text", { x: 0, y: H - 6, fill: MUTED, "font-family": MONO, "font-size": 10.5 },
+          "the spread is larger than the highest estimate of a full year of AI revenue"));
+      })();
+
+    })();
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axel Niyonsaba — Data in Context</title>
+  <meta name="description"
+    content="Data-driven stories that turn numbers into insight. Explorations across finance, technology, and the economy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFDF9;
+      --card: #FFFFFF;
+      --ink: #161318;
+      --body: #4A4550;
+      --muted: #8A838F;
+      --line: #EAE4DC;
+      --a1: #C6642A;
+      --a2: #2E7D8F;
+      --a3: #5A5262;
+      --a4: #A33449;
+      --a5: #2D6A4F;
+      --a6: #6B4C9A;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 28px
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Fraunces", Georgia, serif;
+      margin: 0;
+      letter-spacing: -.015em
+    }
+
+    p {
+      margin: 0
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 253, 249, .88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .nav-logo {
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -.01em
+    }
+
+    .nav-mono {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    /* DECO BAR */
+    .deco-bar {
+      height: 3px;
+      background: linear-gradient(90deg,
+          var(--a1) 0%, var(--a1) 20%, var(--a2) 20%, var(--a2) 40%,
+          var(--a3) 40%, var(--a3) 60%, var(--a4) 60%, var(--a4) 80%,
+          var(--a5) 80%, var(--a5) 100%)
+    }
+
+    /* HERO */
+    .hero {
+      padding: 96px 0 64px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -120px;
+      width: 560px;
+      height: 560px;
+      background: radial-gradient(ellipse at center, rgba(198, 100, 42, .07) 0%, transparent 70%);
+      pointer-events: none
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(ellipse at center, rgba(46, 125, 143, .06) 0%, transparent 70%);
+      pointer-events: none
+    }
+
+    .eyebrow {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 7.5vw, 78px);
+      line-height: 1.02;
+      font-weight: 900;
+      margin: 22px 0 0;
+      max-width: 14ch;
+      background: linear-gradient(135deg, var(--ink) 0%, #4A4550 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
+
+    .hero-lede {
+      font-size: 19px;
+      line-height: 1.6;
+      color: var(--body);
+      margin-top: 26px;
+      max-width: 54ch
+    }
+
+    .hero-meta {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap
+    }
+
+    .hero-meta span {
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor
+    }
+
+    /* STATS */
+    .stats {
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+      padding: 42px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .stat-num {
+      font-family: "Fraunces", serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1
+    }
+
+    .stat-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    /* SECTION HEAD */
+    .section-head {
+      padding: 56px 0 36px;
+      border-top: none
+    }
+
+    .section-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.8vw, 36px);
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 22px;
+      padding-bottom: 80px
+    }
+
+    /* CARD */
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      transition: transform .22s cubic-bezier(.34, 1.56, .64, 1),
+        box-shadow .22s ease, border-color .22s ease
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(22, 19, 24, .09);
+      border-color: rgba(22, 19, 24, .12)
+    }
+
+    .card:hover .card-arrow {
+      transform: translateX(4px)
+    }
+
+    .card:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px
+    }
+
+    .card-stripe {
+      height: 4px;
+      width: 100%
+    }
+
+    .card-body {
+      padding: 28px 30px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column
+    }
+
+    .card-tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10.5px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .card-tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0
+    }
+
+    .card h3 {
+      font-size: clamp(20px, 2.6vw, 24px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+      max-width: 24ch
+    }
+
+    .card-desc {
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--body);
+      margin-top: 14px;
+      flex: 1
+    }
+
+    .card-charts-badge {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line)
+    }
+
+    .card-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .chip {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: #F2EDE6;
+      color: var(--muted);
+      border: 1px solid var(--line)
+    }
+
+    .card-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform .2s ease;
+      color: var(--ink)
+    }
+
+    /* COMING SOON */
+    .card.coming-soon {
+      opacity: .5;
+      pointer-events: none;
+      cursor: default;
+      background: #F9F6F1
+    }
+
+    .coming-pill {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--ink);
+      color: #fff;
+      margin-left: auto
+    }
+
+    /* ABOUT */
+    .about-strip {
+      border-top: 1px solid var(--line);
+      padding: 48px 0 72px;
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      flex-wrap: wrap
+    }
+
+    .about-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #C6642A 0%, #5A5262 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Fraunces", serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff
+    }
+
+    .about-strip-right {
+      flex: 1;
+      min-width: 240px
+    }
+
+    .about-strip h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px
+    }
+
+    .about-strip p {
+      font-size: 15.5px;
+      color: var(--body);
+      line-height: 1.65;
+      max-width: 58ch
+    }
+
+    .about-strip p+p {
+      margin-top: 10px
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px
+    }
+
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px
+    }
+
+    .footer-copy {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11.5px;
+      color: var(--muted)
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .hero {
+      animation: fadeUp .5s ease both
+    }
+
+    .stats {
+      animation: fadeUp .5s .1s ease both
+    }
+
+    .section-head,
+    .grid {
+      animation: fadeUp .5s .2s ease both
+    }
+
+    @media(max-width:600px) {
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .hero {
+        padding: 64px 0 44px
+      }
+
+      .hero h1 {
+        font-size: clamp(38px, 10vw, 56px)
+      }
+
+      .about-strip {
+        flex-direction: column
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="deco-bar"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" id="nav-logo">Axel Niyonsaba</a>
+      <span class="nav-mono">Data in context</span>
+    </div>
+  </nav>
+
+  <main>
+    <div class="wrap">
+
+      <section class="hero" aria-label="Introduction">
+        <p class="eyebrow">Portfolio &middot; Data in context</p>
+        <h1>Numbers that tell the story</h1>
+        <p class="hero-lede">
+          Chart-driven investigations into the systems that shape everyday life, payments, technology investment,
+          and the economy. Built from primary sources, filed reports, and verifiable data.
+        </p>
+        <div class="hero-meta">
+          <span><span class="dot" style="color:#C6642A"></span> Finance &amp; Payments</span>
+          <span><span class="dot" style="color:#2E7D8F"></span> Technology &amp; AI</span>
+          <span><span class="dot" style="color:#5A5262"></span> Economy</span>
+        </div>
+      </section>
+
+      <div class="stats" aria-label="Site statistics">
+        <div class="stat-item">
+          <span class="stat-num">2</span>
+          <span class="stat-label">Published stories</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">8</span>
+          <span class="stat-label">Interactive charts</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">9+</span>
+          <span class="stat-label">Primary sources</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Open, no paywall</span>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <p class="section-label">Choose a topic</p>
+        <h2>Explore the stories</h2>
+      </div>
+
+      <div class="grid" id="topic-grid" role="list">
+
+        <a href="embeddedFinance.html" class="card" id="card-payments" role="listitem"
+          aria-label="Read: Who really gets paid when you buy something online">
+          <div class="card-stripe" style="background:linear-gradient(90deg,#C6642A,#E8813A)"></div>
+          <div class="card-body">
+            <p class="card-tag" style="color:#C6642A">
+              <span class="card-tag-dot" style="background:#C6642A"></span>
+              Finance &middot; Payments
+            </p>
+            <h3>Who really gets paid when you buy something online?</h3>
+            <p class="card-desc">
+              Every time you tap &ldquo;pay now,&rdquo; a 1&ndash;3&thinsp;% fee quietly leaves the merchant&rsquo;s
+              account. Four charts trace exactly where that money goes &mdash; platforms, enablers, and banks &mdash;
+              built from five industry reports.
+            </p>
+            <div class="card-charts-badge">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <rect x="1" y="8" width="3" height="5" rx="1" fill="#C6642A" opacity=".4" />
+                <rect x="5.5" y="5" width="3" height="8" rx="1" fill="#C6642A" opacity=".65" />
+                <rect x="10" y="2" width="3" height="11" rx="1" fill="#C6642A" />
+              </svg>
+              4 interactive charts &middot; slider included
+            </div>
+            <div class="card-footer">
+              <div class="card-chips">
+                <span class="chip">Payments</span>
+                <span class="chip">Fintech</span>
+                <span class="chip">Merchants</span>
+              </div>
+              <div class="card-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M2 7h10M8 3l4 4-4 4" stroke="#161318" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="ai-investment.html" class="card" id="card-ai" role="listitem"
+          aria-label="Read: Everyone can tell you where the AI money went">
+          <div class="card-stripe" style="background:linear-gradient(90deg,#2E7D8F,#3A96A8)"></div>
+          <div class="card-body">
+            <p class="card-tag" style="color:#2E7D8F">
+              <span class="card-tag-dot" style="background:#2E7D8F"></span>
+              Technology &middot; AI
+            </p>
+            <h3>Everyone can tell you where the AI money went</h3>
+            <p class="card-desc">
+              The side of the AI ledger that is audited versus the side that is a guess. Four charts on corporate
+              filings, Stanford AI Index data, and the unmeasured cost of intelligence.
+            </p>
+            <div class="card-charts-badge">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <rect x="1" y="8" width="3" height="5" rx="1" fill="#2E7D8F" opacity=".4" />
+                <rect x="5.5" y="5" width="3" height="8" rx="1" fill="#2E7D8F" opacity=".65" />
+                <rect x="10" y="2" width="3" height="11" rx="1" fill="#2E7D8F" />
+              </svg>
+              4 interactive charts &middot; filings-based
+            </div>
+            <div class="card-footer">
+              <div class="card-chips">
+                <span class="chip">AI</span>
+                <span class="chip">Investment</span>
+                <span class="chip">Big Tech</span>
+              </div>
+              <div class="card-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M2 7h10M8 3l4 4-4 4" stroke="#161318" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <div class="card coming-soon" id="card-coming-1" role="listitem" aria-label="Coming soon: Housing costs">
+          <div class="card-stripe" style="background:linear-gradient(90deg,#2D6A4F,#52B788)"></div>
+          <div class="card-body">
+            <p class="card-tag" style="color:#2D6A4F">
+              <span class="card-tag-dot" style="background:#2D6A4F"></span>
+              Economy &middot; Housing
+              <span class="coming-pill">Soon</span>
+            </p>
+            <h3>Why rent keeps rising even when demand falls</h3>
+            <p class="card-desc">
+              A look at the structural forces behind housing costs &mdash; zoning, construction timelines, and landlord
+              pricing models &mdash; using city-level data.
+            </p>
+            <div class="card-footer">
+              <div class="card-chips">
+                <span class="chip">Housing</span>
+                <span class="chip">Rent</span>
+                <span class="chip">Urban</span>
+              </div>
+              <div class="card-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M2 7h10M8 3l4 4-4 4" stroke="#161318" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card coming-soon" id="card-coming-2" role="listitem" aria-label="Coming soon: Streaming economics">
+          <div class="card-stripe" style="background:linear-gradient(90deg,#6B4C9A,#9B72D0)"></div>
+          <div class="card-body">
+            <p class="card-tag" style="color:#6B4C9A">
+              <span class="card-tag-dot" style="background:#6B4C9A"></span>
+              Media &middot; Streaming
+              <span class="coming-pill">Soon</span>
+            </p>
+            <h3>The streaming paradox: more subscribers, less profit</h3>
+            <p class="card-desc">
+              The numbers behind why platforms add millions of users and still report losses &mdash; content
+              amortisation, churn, and the subscriber ceiling.
+            </p>
+            <div class="card-footer">
+              <div class="card-chips">
+                <span class="chip">Streaming</span>
+                <span class="chip">Media</span>
+                <span class="chip">Profit</span>
+              </div>
+              <div class="card-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M2 7h10M8 3l4 4-4 4" stroke="#161318" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="about-strip" id="about">
+        <div class="about-strip-left">
+          <div class="about-avatar" aria-label="Axel Niyonsaba initials">AN</div>
+        </div>
+        <div class="about-strip-right">
+          <h2>About this project</h2>
+          <p>
+            These are data-driven essays written and visualised by <strong>Axel Niyonsaba</strong>. Every chart is built
+            from verifiable primary sources, annual filings, industry reports, and public datasets.
+          </p>
+          <p>
+            The goal is simple: take a number you&rsquo;ve heard before and show you what it actually means, where it
+            comes from, and who it benefits.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">&copy; 2025 Axel Niyonsaba &middot; All rights reserved</span>
+    </div>
+  </footer>
+
+</body>
+
+</html>
